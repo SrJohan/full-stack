@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Entornos de desarrollo: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Entornos de desarrollo: 32 conceptos explicados en español, con ejemplos y preguntas. Compilar, interpretar, depurar y las fases de un programa." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/entornos-de-desarrollo/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Entornos de desarrollo: 32 conceptos explicados" />
+    <meta property="og:description" content="Entornos de desarrollo: 32 conceptos explicados en español, con ejemplos y preguntas. Compilar, interpretar, depurar y las fases de un programa." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/entornos-de-desarrollo/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Entornos de desarrollo","item":"https://srjohan.github.io/full-stack/entornos-de-desarrollo/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/alfarero.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Entornos de desarrollo</h1>
+          <p>Compilar, interpretar, depurar y las fases de un programa. Son las 32 cartas de «El obrador del Alfarero», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#codigo-fuente">Código fuente</a></li><li><a href="#codigo-objeto">Código objeto</a></li><li><a href="#ejecutable">Ejecutable</a></li><li><a href="#compilador">Compilador</a></li><li><a href="#interprete">Intérprete</a></li><li><a href="#bytecode">Bytecode</a></li><li><a href="#maquina-virtual">Máquina virtual</a></li><li><a href="#enlazador">Enlazador</a></li><li><a href="#codigo-maquina">Código máquina</a></li><li><a href="#ensamblador">Ensamblador</a></li><li><a href="#alto-nivel">Alto nivel</a></li><li><a href="#bajo-nivel">Bajo nivel</a></li><li><a href="#estructurada">Estructurada</a></li><li><a href="#objetos">Objetos</a></li><li><a href="#declarativa">Declarativa</a></li><li><a href="#algoritmo">Algoritmo</a></li><li><a href="#ide">IDE</a></li><li><a href="#editor-de-codigo">Editor de código</a></li><li><a href="#autocompletado">Autocompletado</a></li><li><a href="#depurador">Depurador</a></li><li><a href="#breakpoint">Breakpoint</a></li><li><a href="#extensiones">Extensiones</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#analisis">Análisis</a></li><li><a href="#requisitos">Requisitos</a></li><li><a href="#diseno">Diseño</a></li><li><a href="#codificacion">Codificación</a></li><li><a href="#pruebas">Pruebas</a></li><li><a href="#documentacion">Documentación</a></li><li><a href="#despliegue">Despliegue</a></li><li><a href="#mantenimiento">Mantenimiento</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="codigo-fuente">
+          <h2>Código fuente</h2>
+          <p>Soy el código fuente: el texto que escribe una persona. Se lee, se corrige y se comenta. La máquina aún no me entiende.</p>
+          <details>
+            <summary>¿Qué es el código fuente?</summary>
+            <p><b>Lo que escribe el programador.</b> Es el texto del programa en un lenguaje que entienden las personas.</p>
+          </details>
+        </article>
+        <article id="codigo-objeto">
+          <h2>Código objeto</h2>
+          <p>Soy el código objeto: ya traducido, pero a medias. Me faltan piezas de fuera. Aún no sé arrancar solo.</p>
+          <details>
+            <summary>¿Qué sale de compilar un fichero C, antes de enlazar?</summary>
+            <p><b>Código objeto.</b> Es una traducción intermedia, a falta de unirla con lo demás.</p>
+          </details>
+        </article>
+        <article id="ejecutable">
+          <h2>Ejecutable</h2>
+          <p>Soy el ejecutable: la versión final en código máquina. Doble clic y a correr. En Windows llevo .exe.</p>
+          <details>
+            <summary>¿Cuál se puede lanzar directamente?</summary>
+            <p><b>El ejecutable.</b> Está completo y en el idioma de la máquina.</p>
+          </details>
+        </article>
+        <article id="compilador">
+          <h2>Compilador</h2>
+          <p>Soy el compilador: traduzco todo el programa antes de ejecutarlo. Si hay un error de sintaxis, no sale nada.</p>
+          <details>
+            <summary>¿Cuándo traduce un compilador?</summary>
+            <p><b>Todo antes de ejecutar.</b> Primero la traducción entera, después la ejecución.</p>
+          </details>
+        </article>
+        <article id="interprete">
+          <h2>Intérprete</h2>
+          <p>Soy el intérprete: traduzco y ejecuto sobre la marcha. Si la línea 200 está mal, a veces no te enteras hasta llegar.</p>
+          <details>
+            <summary>¿Cómo trabaja un intérprete?</summary>
+            <p><b>Traduce mientras ejecuta.</b> Va leyendo y haciendo, como un traductor simultáneo.</p>
+          </details>
+        </article>
+        <article id="bytecode">
+          <h2>Bytecode</h2>
+          <p>Soy bytecode: un idioma intermedio que no es de ninguna CPU. Java me genera en los .class para ir a todas partes.</p>
+          <details>
+            <summary>¿Qué genera javac a partir de un .java?</summary>
+            <p><b>Bytecode.</b> Sale un .class con bytecode, igual en cualquier sistema.</p>
+          </details>
+        </article>
+        <article id="maquina-virtual">
+          <h2>Máquina virtual</h2>
+          <p>Soy la máquina virtual: un ordenador de mentira que ejecuta bytecode de verdad. La JVM es la mía más famosa.</p>
+          <details>
+            <summary>¿Qué ejecuta el bytecode de Java?</summary>
+            <p><b>La JVM.</b> La máquina virtual de Java lo traduce para el sistema donde está.</p>
+          </details>
+        </article>
+        <article id="enlazador">
+          <h2>Enlazador</h2>
+          <p>Soy el enlazador o linker: junto tu código objeto con las bibliotecas que usas y sale el ejecutable.</p>
+          <details>
+            <summary>¿Qué hace el enlazador?</summary>
+            <p><b>Une objetos y bibliotecas.</b> Rellena los huecos y monta el programa completo.</p>
+          </details>
+        </article>
+        <article id="codigo-maquina">
+          <h2>Código máquina</h2>
+          <p>Soy el lenguaje máquina: ceros y unos que la CPU entiende sin traductor. Legible no soy, lo admito.</p>
+          <details>
+            <summary>¿Qué lenguaje entiende la CPU directamente?</summary>
+            <p><b>El lenguaje máquina.</b> Todo lo demás se tiene que traducir a él.</p>
+          </details>
+        </article>
+        <article id="ensamblador">
+          <h2>Ensamblador</h2>
+          <p>Soy ensamblador: código máquina con apodos. MOV, ADD, JMP. Cada línea mía es casi una instrucción de la CPU.</p>
+          <details>
+            <summary>¿Qué es el ensamblador?</summary>
+            <p><b>Código máquina con nombres cortos.</b> Sustituye los números por palabras fáciles de recordar.</p>
+          </details>
+        </article>
+        <article id="alto-nivel">
+          <h2>Alto nivel</h2>
+          <p>Soy alto nivel: me parezco a cómo piensas tú. Escribes «if edad &gt; 18» y alguien se encarga de traducirlo.</p>
+          <details>
+            <summary>¿Qué caracteriza a un lenguaje de alto nivel?</summary>
+            <p><b>Se parece al lenguaje humano.</b> El alto nivel oculta los detalles de la máquina y habla tu idioma.</p>
+          </details>
+        </article>
+        <article id="bajo-nivel">
+          <h2>Bajo nivel</h2>
+          <p>Soy bajo nivel: hablo casi como la máquina. Muy eficiente y muy puñetero. Si cambias de CPU, a reescribir.</p>
+          <details>
+            <summary>¿Cuál es de bajo nivel?</summary>
+            <p><b>Ensamblador.</b> Trabaja directamente con las instrucciones del procesador.</p>
+          </details>
+        </article>
+        <article id="estructurada">
+          <h2>Estructurada</h2>
+          <p>Soy la programación estructurada: secuencia, decisión y repetición. Nada de saltar por ahí como una rana.</p>
+          <details>
+            <summary>¿Cuáles son las tres piezas de la programación estructurada?</summary>
+            <p><b>Secuencia, decisión y bucle.</b> Con esas tres se puede escribir cualquier algoritmo.</p>
+          </details>
+        </article>
+        <article id="objetos">
+          <h2>Objetos</h2>
+          <p>Soy la orientada a objetos: el programa son objetos con datos y acciones. Un Perro con nombre que sabe ladrar.</p>
+          <details>
+            <summary>¿En qué se organiza un programa orientado a objetos?</summary>
+            <p><b>En objetos.</b> Cada objeto junta datos y lo que se puede hacer con ellos.</p>
+          </details>
+        </article>
+        <article id="declarativa">
+          <h2>Declarativa</h2>
+          <p>Soy declarativa: dices QUÉ quieres, no CÓMO hacerlo. SQL: «dame los clientes de Vigo». Y yo me apaño.</p>
+          <details>
+            <summary>¿Qué dices en un lenguaje declarativo?</summary>
+            <p><b>Qué resultado quieres.</b> Tú pides el resultado y el propio sistema decide cómo lograrlo.</p>
+          </details>
+        </article>
+        <article id="algoritmo">
+          <h2>Algoritmo</h2>
+          <p>Soy un algoritmo: pasos claros y ordenados que resuelven un problema y que además terminan. Sin código aún.</p>
+          <details>
+            <summary>¿Qué es un algoritmo?</summary>
+            <p><b>Pasos ordenados para resolver algo.</b> Es la idea de la solución, se escriba en el lenguaje que sea.</p>
+          </details>
+        </article>
+        <article id="ide">
+          <h2>IDE</h2>
+          <p>Soy el IDE: editor, compilador y depurador en una sola ventana. Como una navaja suiza, pero come más RAM.</p>
+          <details>
+            <summary>¿Qué es un IDE?</summary>
+            <p><b>Un entorno con todo para programar.</b> El IDE reúne en un mismo sitio las herramientas de programar.</p>
+          </details>
+        </article>
+        <article id="editor-de-codigo">
+          <h2>Editor de código</h2>
+          <p>Soy el editor: donde escribes. Coloreo las palabras para que veas de un vistazo qué es cada cosa.</p>
+          <details>
+            <summary>¿Para qué colorea el editor las palabras?</summary>
+            <p><b>Para distinguir sus partes.</b> El resaltado de sintaxis ayuda a leer y a ver errores.</p>
+          </details>
+        </article>
+        <article id="autocompletado">
+          <h2>Autocompletado</h2>
+          <p>Soy el autocompletado: escribes «Sys» y te ofrezco «System». Ahorro teclas y erratas. Pensar, piensas tú.</p>
+          <details>
+            <summary>¿Para qué sirve el autocompletado?</summary>
+            <p><b>Sugerir lo que vas a escribir.</b> Ofrece nombres y métodos mientras tecleas.</p>
+          </details>
+        </article>
+        <article id="depurador">
+          <h2>Depurador</h2>
+          <p>Soy el depurador: paro tu programa y te dejo mirar las variables por dentro, paso a paso. Adiós a adivinar.</p>
+          <details>
+            <summary>¿Qué permite el depurador?</summary>
+            <p><b>Ejecutar paso a paso y mirar.</b> Ves qué hace cada línea y qué valor toma cada variable.</p>
+          </details>
+        </article>
+        <article id="breakpoint">
+          <h2>Breakpoint</h2>
+          <p>Soy el punto de ruptura: un punto rojo en una línea. Al llegar aquí el programa se queda quieto, esperándote.</p>
+          <details>
+            <summary>¿Qué hace un punto de ruptura?</summary>
+            <p><b>Para la ejecución en esa línea.</b> Sirve para mirar cómo está todo en ese momento.</p>
+          </details>
+        </article>
+        <article id="extensiones">
+          <h2>Extensiones</h2>
+          <p>Soy una extensión o plugin: un añadido que enseña trucos nuevos al IDE. No instales cuarenta, que se ahoga.</p>
+          <details>
+            <summary>¿Qué hace un plugin en un IDE?</summary>
+            <p><b>Añade funciones.</b> Amplía el IDE: otro lenguaje, un tema, una herramienta.</p>
+          </details>
+        </article>
+        <article id="versiones">
+          <h2>Versiones</h2>
+          <p>Soy el control de versiones: guardo la historia del código. Quién cambió qué y cómo volver atrás. Git, para los amigos.</p>
+          <details>
+            <summary>Rompiste algo que ayer funcionaba. ¿Qué te deja volver atrás?</summary>
+            <p><b>El control de versiones.</b> El control de versiones guarda cómo estaba el código en cada momento.</p>
+          </details>
+        </article>
+        <article id="terminal">
+          <h2>Terminal</h2>
+          <p>Soy la terminal: escribes órdenes y contesto en texto. Sin botones bonitos, pero hago lo que pidas. Lo que pidas.</p>
+          <details>
+            <summary>¿Cómo se le mandan las órdenes a una terminal?</summary>
+            <p><b>Escribiéndolas.</b> La terminal es una interfaz de texto: se teclea y responde.</p>
+          </details>
+        </article>
+        <article id="analisis">
+          <h2>Análisis</h2>
+          <p>Soy el análisis: antes de teclear, averiguo qué quiere el cliente. Spoiler: no es lo primero que dice.</p>
+          <details>
+            <summary>¿Qué se hace en la fase de análisis?</summary>
+            <p><b>Entender qué se necesita.</b> Se averigua el problema antes de resolverlo.</p>
+          </details>
+        </article>
+        <article id="requisitos">
+          <h2>Requisitos</h2>
+          <p>Soy un requisito: algo que el programa debe cumplir. «Guardar pedidos» es funcional; «en 2 segundos», no funcional.</p>
+          <details>
+            <summary>«La app debe permitir pagar con tarjeta». ¿Qué es?</summary>
+            <p><b>Un requisito funcional.</b> Es funcional porque describe algo que la aplicación hace.</p>
+          </details>
+        </article>
+        <article id="diseno">
+          <h2>Diseño</h2>
+          <p>Soy el diseño: decido cómo se va a construir. Pantallas, datos y piezas, en un plano antes del cemento.</p>
+          <details>
+            <summary>¿Qué se decide en la fase de diseño?</summary>
+            <p><b>Cómo se va a construir.</b> En el diseño se deciden la arquitectura, los datos y las pantallas.</p>
+          </details>
+        </article>
+        <article id="codificacion">
+          <h2>Codificación</h2>
+          <p>Soy la codificación: por fin se teclea. Si el diseño era bueno, voy rodada. Si no, invento, y mal.</p>
+          <details>
+            <summary>¿Qué se hace en la codificación?</summary>
+            <p><b>Escribir el programa.</b> En esta fase se traduce el diseño a un lenguaje de programación.</p>
+          </details>
+        </article>
+        <article id="pruebas">
+          <h2>Pruebas</h2>
+          <p>Soy las pruebas: intento romper el programa antes de que lo rompa el usuario. No demuestro que no haya fallos.</p>
+          <details>
+            <summary>¿Para qué se prueba un programa?</summary>
+            <p><b>Para encontrar fallos.</b> Mejor cazarlos antes de que lleguen a nadie.</p>
+          </details>
+        </article>
+        <article id="documentacion">
+          <h2>Documentación</h2>
+          <p>Soy la documentación: explico qué hace el programa y cómo usarlo. El tú de dentro de seis meses me dará las gracias.</p>
+          <details>
+            <summary>¿Para qué sirve documentar?</summary>
+            <p><b>Para que otros lo entiendan.</b> La documentación ayuda a usar y a mantener el programa.</p>
+          </details>
+        </article>
+        <article id="despliegue">
+          <h2>Despliegue</h2>
+          <p>Soy el despliegue o explotación: el programa sale a la calle y lo usa gente de verdad. Ahí empieza lo divertido.</p>
+          <details>
+            <summary>¿Qué es el despliegue?</summary>
+            <p><b>Poner el programa en marcha real.</b> El programa se instala donde lo van a usar las personas.</p>
+          </details>
+        </article>
+        <article id="mantenimiento">
+          <h2>Mantenimiento</h2>
+          <p>Soy el mantenimiento: corregir, adaptar y mejorar lo ya publicado. Suelo ser la fase más larga y la menos fotografiada.</p>
+          <details>
+            <summary>Sale un Android nuevo y hay que ajustar la app. ¿Qué fase es?</summary>
+            <p><b>Mantenimiento.</b> Adaptar el software a un entorno que cambia.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva El Maestro Alfarero. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

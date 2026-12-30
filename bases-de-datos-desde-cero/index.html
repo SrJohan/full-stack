@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bases de datos desde cero: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Bases de datos desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Tablas, claves, relaciones y las primeras consultas SQL." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/bases-de-datos-desde-cero/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Bases de datos desde cero: 32 conceptos explicados" />
+    <meta property="og:description" content="Bases de datos desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Tablas, claves, relaciones y las primeras consultas SQL." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/bases-de-datos-desde-cero/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Bases de datos desde cero","item":"https://srjohan.github.io/full-stack/bases-de-datos-desde-cero/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/bibliotecario.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Bases de datos desde cero</h1>
+          <p>Tablas, claves, relaciones y las primeras consultas SQL. Son las 32 cartas de «El archivo de Doña Clave», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#dato">Dato</a></li><li><a href="#informacion">Información</a></li><li><a href="#fichero-de-texto">Fichero de texto</a></li><li><a href="#csv">CSV</a></li><li><a href="#base-de-datos">Base de datos</a></li><li><a href="#redundancia">Redundancia</a></li><li><a href="#incoherencia">Incoherencia</a></li><li><a href="#a-la-vez">A la vez</a></li><li><a href="#tabla">Tabla</a></li><li><a href="#fila">Fila</a></li><li><a href="#columna">Columna</a></li><li><a href="#tipo-de-dato">Tipo de dato</a></li><li><a href="#null">NULL</a></li><li><a href="#dominio">Dominio</a></li><li><a href="#cardinalidad">Cardinalidad</a></li><li><a href="#modelo-relacional">Modelo relacional</a></li><li><a href="#clave-primaria">Clave primaria</a></li><li><a href="#clave-candidata">Clave candidata</a></li><li><a href="#clave-compuesta">Clave compuesta</a></li><li><a href="#clave-ajena">Clave ajena</a></li><li><a href="#integridad">Integridad</a></li><li><a href="#en-cascada">En cascada</a></li><li><a href="#uno-a-muchos">Uno a muchos</a></li><li><a href="#muchos-a-muchos">Muchos a muchos</a></li><li><a href="#sgbd">SGBD</a></li><li><a href="#sql">SQL</a></li><li><a href="#consulta">Consulta</a></li><li><a href="#filtro-where">Filtro WHERE</a></li><li><a href="#indice">Índice</a></li><li><a href="#transaccion">Transacción</a></li><li><a href="#permisos">Permisos</a></li><li><a href="#respaldo">Respaldo</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="dato">
+          <h2>Dato</h2>
+          <p>Soy un dato: un valor suelto, como 37 o «Ana». Solo no cuento gran cosa: ¿37 qué? ¿años, cafés, fiebre?</p>
+          <details>
+            <summary>En una servilleta pone «37» y nada más. ¿Qué tienes?</summary>
+            <p><b>Un dato suelto.</b> Es un valor sin contexto. Hasta saber de qué son esos 37, no informa de nada.</p>
+          </details>
+        </article>
+        <article id="informacion">
+          <h2>Información</h2>
+          <p>Soy información: datos con contexto. «37» es un dato; «Ana tiene 37 de fiebre» ya te hace llamar al médico.</p>
+          <details>
+            <summary>¿Qué convierte el dato «39» en información?</summary>
+            <p><b>Saber que es la fiebre de Luis.</b> Con contexto, el número dice algo y puedes actuar: Luis está malo.</p>
+          </details>
+        </article>
+        <article id="fichero-de-texto">
+          <h2>Fichero de texto</h2>
+          <p>Soy un fichero de texto. Guardo lo que sea, pero para mí todo son letras: para hallar a Ana hay que leerme línea a línea.</p>
+          <details>
+            <summary>Buscas a Zoe en un fichero de texto con un millón de nombres. ¿Qué pasa?</summary>
+            <p><b>Toca leer hasta encontrarla.</b> Un fichero de texto no tiene índice: el programa lee línea tras línea.</p>
+          </details>
+        </article>
+        <article id="csv">
+          <h2>CSV</h2>
+          <p>Soy CSV: una fila por línea y comas entre los campos. Humilde, pero Excel y medio planeta me entienden.</p>
+          <pre>Ana,37,Vigo
+Leo,20,Lugo</pre>
+          <details>
+            <summary>¿Qué separa los campos en este CSV?</summary>
+            <pre>Ana,37,Vigo</pre>
+            <p><b>Las comas.</b> Cada coma abre un campo nuevo. La línea entera es una fila.</p>
+          </details>
+        </article>
+        <article id="base-de-datos">
+          <h2>Base de datos</h2>
+          <p>Soy una base de datos: datos relacionados y ordenados para encontrarlos, cambiarlos y compartirlos sin montar un drama.</p>
+          <details>
+            <summary>La libreta del bar ya no da abasto: clientes, pedidos y deudas. ¿Qué montas?</summary>
+            <p><b>Una base de datos.</b> Son datos relacionados que hay que buscar y cambiar: justo su trabajo.</p>
+          </details>
+        </article>
+        <article id="redundancia">
+          <h2>Redundancia</h2>
+          <p>Soy la redundancia: el mismo dato copiado en varios sitios. Ocupo de más y, cuando cambia, hay que perseguirme.</p>
+          <details>
+            <summary>La dirección de Ana está apuntada en cada uno de sus 40 pedidos. ¿Cómo se llama eso?</summary>
+            <p><b>Redundancia.</b> El mismo dato repetido 40 veces. No protege nada: solo estorba.</p>
+          </details>
+        </article>
+        <article id="incoherencia">
+          <h2>Incoherencia</h2>
+          <p>Soy la incoherencia: dos sitios cuentan cosas distintas de lo mismo. Uno dice que Ana vive en Vigo, otro que en Lugo.</p>
+          <details>
+            <summary>Una lista dice que Leo debe 5 € y otra que debe 9 €. ¿Qué hay?</summary>
+            <p><b>Datos incoherentes.</b> Las dos hablan de la misma deuda y se contradicen. ¿A cuál crees?</p>
+          </details>
+        </article>
+        <article id="a-la-vez">
+          <h2>A la vez</h2>
+          <p>Soy la concurrencia: muchos tocando los datos a la vez. Una base de datos pone turnos para que nadie pise a nadie.</p>
+          <details>
+            <summary>Dos camareros venden a la vez el último cruasán. ¿Quién evita el lío?</summary>
+            <p><b>La base de datos.</b> Controla los accesos simultáneos para que no se venda dos veces.</p>
+          </details>
+        </article>
+        <article id="tabla">
+          <h2>Tabla</h2>
+          <p>Soy una tabla: filas y columnas sobre un solo asunto. Clientes en una, pedidos en otra. No me mezcles.</p>
+          <details>
+            <summary>Quieres guardar clientes y también cafés. ¿Cómo lo haces?</summary>
+            <p><b>Una tabla para cada cosa.</b> Cada tabla trata un asunto. Mezclarlos deja huecos y repeticiones.</p>
+          </details>
+        </article>
+        <article id="fila">
+          <h2>Fila</h2>
+          <p>Soy una fila, o registro: todo lo de UN cliente, puesto en horizontal. Un cliente nuevo, una fila nueva.</p>
+          <pre>id | nombre | ciudad
+1  | Ana    | Vigo  &lt;- fila</pre>
+          <details>
+            <summary>Llega un cliente nuevo. ¿Qué añades a la tabla?</summary>
+            <p><b>Una fila.</b> La tabla ya sabe qué guarda. Solo hay un caso más: una fila.</p>
+          </details>
+        </article>
+        <article id="columna">
+          <h2>Columna</h2>
+          <p>Soy una columna, o campo: el mismo tipo de dato para todos. La columna ciudad solo lleva ciudades.</p>
+          <details>
+            <summary>Ahora quieres guardar el teléfono de cada cliente. ¿Qué añades?</summary>
+            <p><b>Una columna.</b> Es un dato nuevo sobre todos: una columna más en la tabla.</p>
+          </details>
+        </article>
+        <article id="tipo-de-dato">
+          <h2>Tipo de dato</h2>
+          <p>Soy el tipo de dato: digo qué cabe en cada columna. INT para enteros, VARCHAR para texto, DATE para fechas.</p>
+          <pre>nombre     VARCHAR
+edad       INT
+nacimiento DATE</pre>
+          <details>
+            <summary>¿Qué tipo le pones a la columna nombre?</summary>
+            <p><b>VARCHAR.</b> Un nombre es texto, y el texto va en VARCHAR.</p>
+          </details>
+        </article>
+        <article id="null">
+          <h2>NULL</h2>
+          <p>Soy NULL: «aquí no hay valor». No soy un cero ni un texto vacío. Soy el «no lo sé» de las bases de datos.</p>
+          <details>
+            <summary>No sabes la edad de Leo. ¿Qué queda en esa casilla?</summary>
+            <p><b>NULL.</b> NULL dice que falta el dato. Un 0 diría que Leo acaba de nacer.</p>
+          </details>
+        </article>
+        <article id="dominio">
+          <h2>Dominio</h2>
+          <p>Soy el dominio: los valores permitidos en una columna. Nota: de 0 a 10. Un 14 no pasa, por mucho que insistas.</p>
+          <details>
+            <summary>La nota va de 0 a 10. ¿Qué pasa con un 14?</summary>
+            <p><b>Queda fuera del dominio.</b> El dominio marca lo que se admite, y 14 no está dentro.</p>
+          </details>
+        </article>
+        <article id="cardinalidad">
+          <h2>Cardinalidad</h2>
+          <p>Contamos tablas: el grado es cuántas columnas tiene; la cardinalidad, cuántas filas. No hace falta más matemática.</p>
+          <details>
+            <summary>Una tabla tiene 4 columnas y 100 filas. ¿Cuál es su grado?</summary>
+            <p><b>4.</b> El grado cuenta columnas. Las 100 filas son la cardinalidad.</p>
+          </details>
+        </article>
+        <article id="modelo-relacional">
+          <h2>Modelo relacional</h2>
+          <p>Soy el modelo relacional: los datos en tablas, y las tablas se conectan entre sí con valores que se repiten a propósito.</p>
+          <details>
+            <summary>¿Cómo organiza los datos el modelo relacional?</summary>
+            <p><b>En tablas conectadas.</b> Varias tablas, cada una con su asunto, unidas por valores comunes.</p>
+          </details>
+        </article>
+        <article id="clave-primaria">
+          <h2>Clave primaria</h2>
+          <p>Soy la clave primaria: el campo que distingue cada fila. No me repito y nunca soy NULL. Como tu DNI, sin foto fea.</p>
+          <details>
+            <summary>Hay dos clientas llamadas Ana. ¿Qué campo las distingue?</summary>
+            <p><b>La clave primaria.</b> La clave primaria no se repite nunca; los nombres, a todas horas.</p>
+          </details>
+        </article>
+        <article id="clave-candidata">
+          <h2>Clave candidata</h2>
+          <p>Somos las candidatas: campos que podrían ser la clave porque no se repiten. Se elige una como primaria.</p>
+          <details>
+            <summary>En alumnos no se repiten ni el DNI ni el nº de matrícula. ¿Qué son?</summary>
+            <p><b>Claves candidatas.</b> Cualquiera de los dos serviría. Uno será la primaria.</p>
+          </details>
+        </article>
+        <article id="clave-compuesta">
+          <h2>Clave compuesta</h2>
+          <p>Soy una clave hecha de dos o más campos. Fila 3 hay en cada sala del cine; sala 2 y butaca 3 juntas, solo una.</p>
+          <details>
+            <summary>En el cine, la butaca 3 existe en cada sala. ¿Cuál es la clave?</summary>
+            <p><b>Sala y butaca juntas.</b> Ningún campo basta por sí solo. La pareja sí es única.</p>
+          </details>
+        </article>
+        <article id="clave-ajena">
+          <h2>Clave ajena</h2>
+          <p>Soy la clave ajena: en una tabla guardo la clave de otra. En pedidos, cliente_id señala a quién le llevas el café.</p>
+          <pre>clientes: id=2, Leo
+pedidos:  id=15, cliente_id=2</pre>
+          <details>
+            <summary>En pedidos hay un campo cliente_id. ¿Qué es?</summary>
+            <p><b>Una clave ajena.</b> Guarda la clave de la tabla clientes para enlazar cada pedido.</p>
+          </details>
+        </article>
+        <article id="integridad">
+          <h2>Integridad</h2>
+          <p>Soy la integridad referencial: nadie señala a quien no existe. Sin cliente 99 no hay pedido del cliente 99.</p>
+          <details>
+            <summary>Intentas guardar un pedido del cliente 99, que no existe. ¿Qué pasa?</summary>
+            <p><b>La base lo rechaza.</b> Una clave ajena debe señalar una fila que exista.</p>
+          </details>
+        </article>
+        <article id="en-cascada">
+          <h2>En cascada</h2>
+          <p>Soy la cascada: si borras a un cliente, me llevo sus pedidos detrás. Muy cómodo. Muy peligroso si te equivocas.</p>
+          <details>
+            <summary>Con borrado en cascada eliminas a Ana. ¿Qué pasa con sus pedidos?</summary>
+            <p><b>Se borran también.</b> La cascada arrastra todo lo que dependía de la fila borrada.</p>
+          </details>
+        </article>
+        <article id="uno-a-muchos">
+          <h2>Uno a muchos</h2>
+          <p>Soy 1:N: un cliente hace muchos pedidos, pero cada pedido es de un solo cliente. La clave ajena va en el lado «muchos».</p>
+          <details>
+            <summary>Un cliente hace muchos pedidos. ¿Dónde pones la clave ajena?</summary>
+            <p><b>En pedidos.</b> Cada pedido apunta a su único cliente. Al revés no cabrían.</p>
+          </details>
+        </article>
+        <article id="muchos-a-muchos">
+          <h2>Muchos a muchos</h2>
+          <p>Soy N:M: un alumno cursa muchas asignaturas y cada una tiene muchos alumnos. Necesito una tabla en medio.</p>
+          <pre>matriculas
+alumno_id | asignatura_id</pre>
+          <details>
+            <summary>Alumnos y asignaturas van de muchos a muchos. ¿Qué creas?</summary>
+            <p><b>Una tabla intermedia.</b> La tabla del medio guarda cada pareja alumno y asignatura.</p>
+          </details>
+        </article>
+        <article id="sgbd">
+          <h2>SGBD</h2>
+          <p>Soy el SGBD, el programa que manda en la base: guarda, busca, vigila permisos y evita líos. MySQL y PostgreSQL.</p>
+          <details>
+            <summary>¿Qué es MySQL?</summary>
+            <p><b>Un gestor de bases de datos.</b> Es un SGBD: el programa que administra las bases de datos.</p>
+          </details>
+        </article>
+        <article id="sql">
+          <h2>SQL</h2>
+          <p>Soy SQL, el idioma para hablar con la base. Le pides QUÉ quieres y ella se apaña con el cómo.</p>
+          <pre>SELECT * FROM clientes;</pre>
+          <details>
+            <summary>¿Con qué idioma se le piden cosas a una base relacional?</summary>
+            <p><b>SQL.</b> SQL es el lenguaje estándar para consultar y cambiar datos.</p>
+          </details>
+        </article>
+        <article id="consulta">
+          <h2>Consulta</h2>
+          <p>Soy una consulta: una pregunta a la base. SELECT nombre FROM clientes pide solo los nombres. No cambio nada.</p>
+          <pre>SELECT nombre FROM clientes;</pre>
+          <details>
+            <summary>¿Qué devuelve esta consulta?</summary>
+            <pre>SELECT nombre FROM clientes;</pre>
+            <p><b>Los nombres de los clientes.</b> SELECT nombre trae esa columna de la tabla clientes.</p>
+          </details>
+        </article>
+        <article id="filtro-where">
+          <h2>Filtro WHERE</h2>
+          <p>Soy WHERE, el colador: dejo pasar solo las filas que cumplen la condición. El texto va entre comillas simples.</p>
+          <pre>SELECT * FROM clientes
+WHERE ciudad = 'Vigo';</pre>
+          <details>
+            <summary>Quieres solo los clientes de Vigo. ¿Qué añades?</summary>
+            <p><b>WHERE ciudad = 'Vigo'.</b> WHERE filtra filas. FROM dice la tabla, no la condición.</p>
+          </details>
+        </article>
+        <article id="indice">
+          <h2>Índice</h2>
+          <p>Soy un índice, como el de un libro: la base va directa a la fila sin leerlas todas. Ocupo sitio y freno un poco al escribir.</p>
+          <details>
+            <summary>Buscar por email tarda una eternidad. ¿Qué pones en esa columna?</summary>
+            <p><b>Un índice.</b> El índice permite saltar a las filas sin recorrer la tabla entera.</p>
+          </details>
+        </article>
+        <article id="transaccion">
+          <h2>Transacción</h2>
+          <p>Soy una transacción: varios cambios que van todos o ninguno. Si al pasar dinero falla el segundo paso, deshago el primero.</p>
+          <details>
+            <summary>Pasas 10 € a Leo y se va la luz tras restarlos. Con transacción, ¿qué pasa?</summary>
+            <p><b>Se deshace: no pierdes nada.</b> O se hacen los dos pasos o ninguno. El dinero no se evapora.</p>
+          </details>
+        </article>
+        <article id="permisos">
+          <h2>Permisos</h2>
+          <p>Soy los permisos: quién puede mirar, quién cambiar y quién borrar. Al becario, mirar. Y con cariño.</p>
+          <details>
+            <summary>El becario solo tiene que consultar precios. ¿Qué permiso le das?</summary>
+            <p><b>Solo leer.</b> Se da lo justo para su tarea. Así no puede romper nada sin querer.</p>
+          </details>
+        </article>
+        <article id="respaldo">
+          <h2>Respaldo</h2>
+          <p>Soy la copia de seguridad. Nadie me quiere hasta que alguien escribe DELETE sin mirar. Entonces soy lo más bonito.</p>
+          <details>
+            <summary>Alguien ha borrado la tabla de clientes. ¿Qué te salva?</summary>
+            <p><b>Una copia de seguridad.</b> La copia permite restaurar los datos como estaban.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Doña Clave. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

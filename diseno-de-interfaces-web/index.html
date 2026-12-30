@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Diseño de interfaces web: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Diseño de interfaces web: 32 conceptos explicados en español, con ejemplos y preguntas. Jerarquía visual, color, tipografía y usabilidad." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/diseno-de-interfaces-web/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Diseño de interfaces web: 32 conceptos explicados" />
+    <meta property="og:description" content="Diseño de interfaces web: 32 conceptos explicados en español, con ejemplos y preguntas. Jerarquía visual, color, tipografía y usabilidad." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/diseno-de-interfaces-web/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Diseño de interfaces web","item":"https://srjohan.github.io/full-stack/diseno-de-interfaces-web/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/caos.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Diseño de interfaces web</h1>
+          <p>Jerarquía visual, color, tipografía y usabilidad. Son las 32 cartas de «El telón y los bocetos», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#jerarquia-visual">Jerarquía visual</a></li><li><a href="#proximidad">Proximidad</a></li><li><a href="#alineacion">Alineación</a></li><li><a href="#contraste">Contraste</a></li><li><a href="#espacio-en-blanco">Espacio en blanco</a></li><li><a href="#percepcion-visual">Percepción visual</a></li><li><a href="#carga-cognitiva">Carga cognitiva</a></li><li><a href="#ley-de-fitts">Ley de Fitts</a></li><li><a href="#color">Color</a></li><li><a href="#circulo-cromatico">Círculo cromático</a></li><li><a href="#daltonismo">Daltonismo</a></li><li><a href="#tipografia">Tipografía</a></li><li><a href="#legibilidad">Legibilidad</a></li><li><a href="#unidades-de-letra">Unidades de letra</a></li><li><a href="#iconos">Iconos</a></li><li><a href="#guia-de-estilo">Guía de estilo</a></li><li><a href="#interaccion">Interacción</a></li><li><a href="#affordance">Affordance</a></li><li><a href="#consistencia">Consistencia</a></li><li><a href="#prevenir-errores">Prevenir errores</a></li><li><a href="#visibilidad-del-estado">Visibilidad del estado</a></li><li><a href="#heuristicas-de-nielsen">Heurísticas de Nielsen</a></li><li><a href="#modelo-mental">Modelo mental</a></li><li><a href="#metaforas">Metáforas</a></li><li><a href="#usuarios-objetivo">Usuarios objetivo</a></li><li><a href="#mapa-de-navegacion">Mapa de navegación</a></li><li><a href="#wireframe">Wireframe</a></li><li><a href="#prototipo">Prototipo</a></li><li><a href="#maquetacion">Maquetación</a></li><li><a href="#plantillas">Plantillas</a></li><li><a href="#componentes">Componentes</a></li><li><a href="#memoria-de-diseno">Memoria de diseño</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="jerarquia-visual">
+          <h2>Jerarquía visual</h2>
+          <p>Tamaño y contraste hacen que algo se vea primero: título, entradilla, cuerpo y nota al pie. Si todo grita, nada destaca.</p>
+          <details>
+            <summary>El botón de comprar quiere ser el protagonista. ¿Qué haces?</summary>
+            <p><b>Darle más contraste y tamaño.</b> El ojo va antes a lo que destaca por tamaño, color o posición.</p>
+          </details>
+        </article>
+        <article id="proximidad">
+          <h2>Proximidad</h2>
+          <p>Proximidad: lo cercano se lee como grupo; lo lejano, no. Semejanza: iguales, mismo grupo. Cierre: completamos huecos. Figura y fondo.</p>
+          <details>
+            <summary>La etiqueta se ha ido lejos de su campo. ¿Qué cree quien la ve?</summary>
+            <p><b>Que no van juntos.</b> Lo que está cerca parece relacionado, y lo que está lejos, no.</p>
+          </details>
+        </article>
+        <article id="alineacion">
+          <h2>Alineación</h2>
+          <p>Alinear a una rejilla da orden y lectura fácil. Texto largo, a la izquierda: centrado, cada línea empieza en otro sitio.</p>
+          <pre>text-align: left;</pre>
+          <details>
+            <summary>Los elementos andan torcidos y los metes en rejilla. ¿Qué ganas?</summary>
+            <p><b>Orden y lectura fácil.</b> Los bordes comunes guían el ojo y dan sensación de cuidado.</p>
+          </details>
+        </article>
+        <article id="contraste">
+          <h2>Contraste</h2>
+          <p>El texto normal pide 4,5 a 1 de contraste (WCAG AA). Negro en blanco se lee; gris claro en blanco o amarillo en blanco, mal.</p>
+          <details>
+            <summary>Gris clarito sobre blanco, muy elegante. ¿Qué problema da?</summary>
+            <p><b>Cuesta leerlo.</b> Con poco contraste las letras se confunden con el fondo.</p>
+          </details>
+        </article>
+        <article id="espacio-en-blanco">
+          <h2>Espacio en blanco</h2>
+          <p>El espacio en blanco da aire y agrupa. Un interlineado amplio hace que un párrafo se lea mejor.</p>
+          <pre>line-height: 1.5;</pre>
+          <details>
+            <summary>El espacio en blanco no está vacío. ¿Para qué sirve?</summary>
+            <p><b>Dar aire y agrupar.</b> Separa bloques y ayuda a concentrarse en el contenido.</p>
+          </details>
+        </article>
+        <article id="percepcion-visual">
+          <h2>Percepción visual</h2>
+          <p>No se lee todo: se escanea, muchas veces en forma de F. Ayuda con títulos y listas.</p>
+          <details>
+            <summary>El usuario pasa por tu web con prisa. ¿Cómo la lee?</summary>
+            <p><b>Escaneando.</b> Se ojean titulares y palabras clave antes de decidir leer.</p>
+          </details>
+        </article>
+        <article id="carga-cognitiva">
+          <h2>Carga cognitiva</h2>
+          <p>Ley de Hick: más opciones, más tardas en decidir. Parte los formularios largos en pasos. Reconocer cuesta menos que recordar.</p>
+          <details>
+            <summary>Un formulario pide veinte datos de golpe. ¿Qué mejora?</summary>
+            <p><b>Dividirlo en pasos.</b> Repartir la información reduce el esfuerzo de cada momento.</p>
+          </details>
+        </article>
+        <article id="ley-de-fitts">
+          <h2>Ley de Fitts</h2>
+          <p>Ley de Fitts: lo grande y cercano se pulsa antes. En móvil, unos 44 a 48 píxeles; si es diminuto, se pulsa el de al lado.</p>
+          <details>
+            <summary>Fitts mide qué botón se pulsa antes. ¿Cuál gana?</summary>
+            <p><b>Grande y cercano.</b> El tiempo depende de la distancia y del tamaño del objetivo.</p>
+          </details>
+        </article>
+        <article id="color">
+          <h2>Color</h2>
+          <p>RGB es para pantallas, CMYK para imprenta y HSL son tono, saturación y luz: subir la L aclara.</p>
+          <pre>#ff0000 /* rojo */
+hsl(0, 100%, 70%)</pre>
+          <details>
+            <summary>Sale el código #ff0000. ¿Qué color es?</summary>
+            <p><b>Rojo.</b> Los dos primeros dígitos son el rojo, luego verde y azul.</p>
+          </details>
+        </article>
+        <article id="circulo-cromatico">
+          <h2>Círculo cromático</h2>
+          <p>Círculo cromático: opuestos, complementarios; vecinos, análogos. En una interfaz, pocos colores y cada uno con su papel.</p>
+          <details>
+            <summary>En el círculo cromático hay enemigos íntimos. ¿Qué son los complementarios?</summary>
+            <p><b>Opuestos en el círculo.</b> Azul y naranja contrastan mucho por estar enfrente.</p>
+          </details>
+        </article>
+        <article id="daltonismo">
+          <h2>Daltonismo</h2>
+          <p>Muchos daltónicos confunden rojo y verde. No marques nada solo con color: añade icono, texto o aviso escrito.</p>
+          <details>
+            <summary>Marcas los errores solo en rojo. ¿Qué falla?</summary>
+            <p><b>Algunos no lo distinguen.</b> Hay que añadir texto o icono, no fiarse solo del color.</p>
+          </details>
+        </article>
+        <article id="tipografia">
+          <h2>Tipografía</h2>
+          <p>Las fuentes serif tienen remates en las letras. Con una o dos familias basta. Termina con una genérica.</p>
+          <pre>font-family:
+  Inter, sans-serif;</pre>
+          <details>
+            <summary>Las serif llevan zapatitos. ¿Qué las distingue?</summary>
+            <p><b>Remates en las letras.</b> Sans serif significa sin esos remates. Las serif sí los llevan.</p>
+          </details>
+        </article>
+        <article id="legibilidad">
+          <h2>Legibilidad</h2>
+          <p>Líneas de 45 a 75 caracteres se leen bien. TODO EN MAYÚSCULAS SE LEE MÁS DESPACIO.</p>
+          <pre>max-width: 65ch;</pre>
+          <details>
+            <summary>Una línea de texto puede ser demasiado larga. ¿Qué ancho se lee bien?</summary>
+            <p><b>Unos 45 a 75 caracteres.</b> Líneas demasiado largas cuestan seguir y las muy cortas cortan el ritmo.</p>
+          </details>
+        </article>
+        <article id="unidades-de-letra">
+          <h2>Unidades de letra</h2>
+          <p>em depende de la letra del elemento; rem, de la raíz, y respeta el tamaño que elige el usuario. px no.</p>
+          <pre>/* raíz 16px */
+1.5rem = 24px</pre>
+          <details>
+            <summary>Ojo: rem y px se pelean por el texto. ¿Qué gana rem?</summary>
+            <p><b>Respeta el tamaño del usuario.</b> rem es relativo a la letra raíz, que el usuario puede cambiar.</p>
+          </details>
+        </article>
+        <article id="iconos">
+          <h2>Iconos</h2>
+          <p>Un icono se entiende si es conocido o lleva texto. SVG escala sin pixelarse. Botón solo con icono: ponle nombre accesible.</p>
+          <details>
+            <summary>Un icono solo se entiende en ciertos casos. ¿Cuándo?</summary>
+            <p><b>Si es conocido o lleva texto.</b> Pocos iconos se entienden solos; la etiqueta quita dudas.</p>
+          </details>
+        </article>
+        <article id="guia-de-estilo">
+          <h2>Guía de estilo</h2>
+          <p>La guía de estilo fija colores, letras y componentes, para que no haya un botón distinto en cada página.</p>
+          <pre>--color-principal: #7a1f4f;</pre>
+          <details>
+            <summary>La guía de estilo es el manual de la casa. ¿Qué recoge?</summary>
+            <p><b>Colores, letras y componentes.</b> Mantiene la interfaz coherente aunque la hagan varias personas.</p>
+          </details>
+        </article>
+        <article id="interaccion">
+          <h2>Interacción</h2>
+          <p>La interacción persona-ordenador estudia cómo usamos la tecnología. Feedback: la respuesta a tu acción. Sin él, ¿se ha enviado?</p>
+          <details>
+            <summary>Hay una disciplina sobre personas y ordenadores. ¿Qué estudia?</summary>
+            <p><b>Cómo usan las personas la tecnología.</b> Busca sistemas fáciles, eficaces y agradables de usar.</p>
+          </details>
+        </article>
+        <article id="affordance">
+          <h2>Affordance</h2>
+          <p>Affordance: pista de cómo se usa algo. Un botón con borde o un enlace azul subrayado invitan; texto gris plano o foto sola, no.</p>
+          <details>
+            <summary>La affordance es una pista silenciosa. ¿Qué es?</summary>
+            <p><b>Pista de cómo se usa algo.</b> Un botón con relieve sugiere que se puede pulsar.</p>
+          </details>
+        </article>
+        <article id="consistencia">
+          <h2>Consistencia</h2>
+          <p>Consistencia visual: mismos botones; de lenguaje: mismas palabras; de gesto: mismo efecto. Así nadie busca ni reaprende.</p>
+          <details>
+            <summary>El botón «Guardar» se muda en cada pantalla. ¿Qué provoca?</summary>
+            <p><b>Que haya que buscarlo.</b> Si todo está donde siempre, la mano va sola. Si cambia, hay que pensar cada vez.</p>
+          </details>
+        </article>
+        <article id="prevenir-errores">
+          <h2>Prevenir errores</h2>
+          <p>Mejor que un buen error es evitarlo: selector de fecha para no inventarlas, y confirmar o deshacer antes de borrar.</p>
+          <details>
+            <summary>Un buen error está bien, pero hay algo mejor. ¿El qué?</summary>
+            <p><b>Evitar que ocurra.</b> Con selectores, límites y avisos previos muchos fallos no llegan.</p>
+          </details>
+        </article>
+        <article id="visibilidad-del-estado">
+          <h2>Visibilidad del estado</h2>
+          <p>Muestra qué está pasando: barra de progreso al subir, y en qué paso de la compra estás.</p>
+          <pre>&lt;progress max=&quot;100&quot;
+  value=&quot;40&quot;&gt;</pre>
+          <details>
+            <summary>Subes un archivo enorme. ¿Qué debe enseñar la web?</summary>
+            <p><b>Una barra de progreso.</b> El sistema informa de qué está pasando y cuánto falta.</p>
+          </details>
+        </article>
+        <article id="heuristicas-de-nielsen">
+          <h2>Heurísticas de Nielsen</h2>
+          <p>Nielsen: deshacer da control; menú visible, reconocer; mensaje claro ayuda; atajos, flexibilidad. Usa palabras del usuario.</p>
+          <details>
+            <summary>La web habla en jerga y nadie la entiende. ¿Qué es hablar su idioma?</summary>
+            <p><b>Palabras que conoce.</b> &quot;No encontramos tu pedido&quot; vale más que &quot;Error 0x4F&quot;.</p>
+          </details>
+        </article>
+        <article id="modelo-mental">
+          <h2>Modelo mental</h2>
+          <p>Modelo mental: cómo cree el usuario que funciona. Se descubre preguntando y observando. El carrito va arriba a la derecha.</p>
+          <details>
+            <summary>Cada persona tiene una película de cómo funciona algo. ¿Qué es un modelo mental?</summary>
+            <p><b>Cómo cree el usuario que funciona.</b> Si la interfaz no coincide con él, el usuario se confunde.</p>
+          </details>
+        </article>
+        <article id="metaforas">
+          <h2>Metáforas</h2>
+          <p>Carpeta, lupa, carrito o papelera imitan objetos y se entienden solos. &quot;OK&quot; o tres líneas, no. Si prometen de más, estorban.</p>
+          <details>
+            <summary>La papelera imita a una de verdad. ¿Qué aporta?</summary>
+            <p><b>Se entiende sin explicar.</b> Lleva un objeto conocido al mundo digital.</p>
+          </details>
+        </article>
+        <article id="usuarios-objetivo">
+          <h2>Usuarios objetivo</h2>
+          <p>Antes de diseñar: quién lo usará y para qué. Una &quot;persona&quot; es un perfil inventado, pero basado en datos reales.</p>
+          <details>
+            <summary>Antes de diseñar, haz preguntas. ¿Qué conviene saber?</summary>
+            <p><b>Quién lo usará y para qué.</b> El diseño se ajusta a sus metas, contexto y limitaciones.</p>
+          </details>
+        </article>
+        <article id="mapa-de-navegacion">
+          <h2>Mapa de navegación</h2>
+          <p>El mapa de navegación muestra páginas y enlaces: lineal (paso a paso), árbol o en red. Todo a cinco clics pide otra arquitectura.</p>
+          <details>
+            <summary>El mapa de navegación es el plano del sitio. ¿Qué representa?</summary>
+            <p><b>Las páginas y sus enlaces.</b> Muestra la estructura antes de construirla.</p>
+          </details>
+        </article>
+        <article id="wireframe">
+          <h2>Wireframe</h2>
+          <p>Boceto, wireframe (solo la disposición), mockup con color y prototipo: de menos a más fiel. Lo tosco es barato de cambiar.</p>
+          <details>
+            <summary>El wireframe va sin maquillaje. ¿Qué enseña?</summary>
+            <p><b>Disposición sin acabado.</b> Permite discutir estructura sin distraerse con colores.</p>
+          </details>
+        </article>
+        <article id="prototipo">
+          <h2>Prototipo</h2>
+          <p>El prototipo, por ejemplo en Figma, se prueba con usuarios reales antes de programar.</p>
+          <details>
+            <summary>El prototipo es el ensayo general. ¿Para qué sirve?</summary>
+            <p><b>Probar antes de programar.</b> Se descubren problemas cuando aún son baratos.</p>
+          </details>
+        </article>
+        <article id="maquetacion">
+          <h2>Maquetación</h2>
+          <p>Maquetar es colocar cosas en la página: header, nav, main y footer. 12 columnas se reparten en mitades, tercios o cuartos.</p>
+          <details>
+            <summary>Maquetar es repartir los muebles. ¿Qué es?</summary>
+            <p><b>Colocar los elementos en la página.</b> Traduce el diseño a una estructura con HTML y CSS.</p>
+          </details>
+        </article>
+        <article id="plantillas">
+          <h2>Plantillas</h2>
+          <p>La plantilla repite estructura (cabecera, menú, pie) con otro contenido. La cambias una vez y cambian todas las páginas.</p>
+          <details>
+            <summary>La plantilla evita repetir el trabajo. ¿Para qué sirve?</summary>
+            <p><b>Repetir estructura con otro contenido.</b> Se diseña una vez y se rellena muchas. Cada página aporta solo su contenido.</p>
+          </details>
+        </article>
+        <article id="componentes">
+          <h2>Componentes</h2>
+          <p>Componente: pieza de interfaz con reglas, que arreglas en un solo sitio. Átomo, molécula, organismo, plantilla y página.</p>
+          <details>
+            <summary>Un componente es una pieza de Lego con normas. ¿Qué es?</summary>
+            <p><b>Pieza de interfaz con reglas.</b> Un botón o una tarjeta definidos una vez y usados en muchos sitios.</p>
+          </details>
+        </article>
+        <article id="memoria-de-diseno">
+          <h2>Memoria de diseño</h2>
+          <p>Un sistema de diseño son componentes y reglas compartidas. De cada uno apunta uso, variantes y estados: hover, foco, pulsado.</p>
+          <details>
+            <summary>Un componente sin documentar es un misterio. ¿Qué anotas?</summary>
+            <p><b>Uso, variantes y estados.</b> Quien lo use sabrá cuándo y cómo. Sin eso cada persona lo usa a su manera.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Maese Desorden. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

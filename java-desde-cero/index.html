@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Java desde cero: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Java desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Variables, tipos, operadores y tu primer programa en Java." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/java-desde-cero/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Java desde cero: 32 conceptos explicados" />
+    <meta property="og:description" content="Java desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Variables, tipos, operadores y tu primer programa en Java." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/java-desde-cero/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Java desde cero","item":"https://srjohan.github.io/full-stack/java-desde-cero/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/cafetera.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Java desde cero</h1>
+          <p>Variables, tipos, operadores y tu primer programa en Java. Son las 32 cartas de «La cafetería de Java», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#programa">Programa</a></li><li><a href="#java">Java</a></li><li><a href="#compilar">Compilar</a></li><li><a href="#jvm">JVM</a></li><li><a href="#main">main</a></li><li><a href="#punto-y-coma">Punto y coma</a></li><li><a href="#llaves">Llaves</a></li><li><a href="#comentario">Comentario</a></li><li><a href="#variable">Variable</a></li><li><a href="#int">int</a></li><li><a href="#double">double</a></li><li><a href="#string">String</a></li><li><a href="#boolean">boolean</a></li><li><a href="#asignar">Asignar</a></li><li><a href="#camelcase">camelCase</a></li><li><a href="#final">final</a></li><li><a href="#operadores">Operadores</a></li><li><a href="#division-entera">División entera</a></li><li><a href="#resto">Resto %</a></li><li><a href="#y">++ y --</a></li><li><a href="#0485-ud1-21">+=</a></li><li><a href="#comparar">Comparar</a></li><li><a href="#0485-ud1-23">&amp;&amp; y ||</a></li><li><a href="#0485-ud1-24">(int)</a></li><li><a href="#println">println</a></li><li><a href="#print">print</a></li><li><a href="#unir-texto">Unir texto</a></li><li><a href="#n">\n</a></li><li><a href="#scanner">Scanner</a></li><li><a href="#nextline">nextLine</a></li><li><a href="#import">import</a></li><li><a href="#error">Error</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="programa">
+          <h2>Programa</h2>
+          <p>Soy una receta para el ordenador: pasos escritos en orden. Los sigue de arriba abajo, uno a uno, y no adivina lo que querías decir.</p>
+          <details>
+            <summary>Un programa es como una receta. ¿Quién sigue los pasos?</summary>
+            <p><b>El ordenador.</b> Tú escribes los pasos y el ordenador los sigue. Al pie de la letra, sin improvisar.</p>
+          </details>
+        </article>
+        <article id="java">
+          <h2>Java</h2>
+          <p>Soy Java, un lenguaje para dar órdenes al ordenador. Mi código va en archivos .java, y el mismo programa vale en Windows, Mac o Linux.</p>
+          <details>
+            <summary>Has escrito tu primer programa en Java. ¿Cómo acaba el nombre del archivo?</summary>
+            <p><b>En .java.</b> El código de Java se guarda en archivos .java, como Hola.java.</p>
+          </details>
+        </article>
+        <article id="compilar">
+          <h2>Compilar</h2>
+          <p>Soy el molinillo. Muelo tu archivo .java con la orden javac y sale un .class. Si hay una falta, no muelo nada y te digo en qué línea está.</p>
+          <pre>javac Hola.java
+# sale Hola.class</pre>
+          <details>
+            <summary>Mueles Hola.java con javac y todo va bien. ¿Qué sale?</summary>
+            <p><b>Hola.class.</b> Compilar es traducir tu .java a un .class, que es lo que entiende la máquina de Java.</p>
+          </details>
+        </article>
+        <article id="jvm">
+          <h2>JVM</h2>
+          <p>Soy la JVM, la máquina de Java. Cojo el .class ya molido y hago lo que pone. Hay una como yo para cada sistema: por eso Java va en todos.</p>
+          <pre>javac Hola.java  # moler
+java Hola        # servir</pre>
+          <details>
+            <summary>Ya tienes Hola.class. ¿Quién hace lo que pone dentro?</summary>
+            <p><b>La JVM.</b> La JVM es la máquina que ejecuta los .class. El molinillo, javac, solo los prepara.</p>
+          </details>
+        </article>
+        <article id="main">
+          <h2>main</h2>
+          <p>Soy main, la puerta de entrada. Da igual lo grande que sea tu programa: Java siempre empieza por mi primera línea y sigue hacia abajo.</p>
+          <pre>public static void main(
+    String[] args) {
+  // se empieza aquí
+}</pre>
+          <details>
+            <summary>Un programa tiene mil líneas. ¿Por dónde empieza Java?</summary>
+            <p><b>Por main.</b> main es la puerta de entrada. Java la busca y empieza por su primera línea.</p>
+          </details>
+        </article>
+        <article id="punto-y-coma">
+          <h2>Punto y coma</h2>
+          <p>¡Soy yo! En Java cada orden acaba en ; igual que una frase acaba en punto. Si me olvidas, el programa no compila. Y me ofendo.</p>
+          <pre>int cafes = 2;
+int tazas = 3;</pre>
+          <details>
+            <summary>¿Con qué acaba una orden en Java?</summary>
+            <p><b>Con ;.</b> El punto y coma dice «hasta aquí llega esta orden». Sin él, Java cree que la frase sigue.</p>
+          </details>
+        </article>
+        <article id="llaves">
+          <h2>Llaves</h2>
+          <p>Somos las llaves { }. Lo que metes entre las dos va junto, como en una caja. Cada una que se abre hay que cerrarla con su pareja.</p>
+          <pre>public static void main(
+    String[] args) {
+  // dentro de main
+}</pre>
+          <details>
+            <summary>¿Cómo sabe Java dónde acaba main?</summary>
+            <p><b>Por la llave }.</b> La llave { abre la caja y } la cierra. Todo lo que hay en medio es de main.</p>
+          </details>
+        </article>
+        <article id="comentario">
+          <h2>Comentario</h2>
+          <p>Soy una nota para humanos. Todo lo que hay detrás de // en la línea, Java ni lo mira. Para varias líneas, se abre con /* y se cierra con */.</p>
+          <pre>int cafes = 2; // para Bit
+/* y esto también
+   es una nota */</pre>
+          <details>
+            <summary>Escribes // Bit toma demasiado café. ¿Qué hace Java?</summary>
+            <p><b>Nada, se lo salta.</b> Detrás de // hay una nota para personas. Java pasa de largo sin leerla.</p>
+          </details>
+        </article>
+        <article id="variable">
+          <h2>Variable</h2>
+          <p>Soy un bote con etiqueta. En la etiqueta va mi nombre y dentro, un valor. Si metes otro valor, el que había desaparece.</p>
+          <pre>int cafes = 2;
+cafes = 5;  // ya no hay 2</pre>
+          <details>
+            <summary>El bote cafes guarda un 2 y metes un 5. ¿Qué hay dentro?</summary>
+            <p><b>Solo el 5.</b> En un bote cabe un valor. El nuevo ocupa el sitio y el viejo se pierde.</p>
+          </details>
+        </article>
+        <article id="int">
+          <h2>int</h2>
+          <p>Soy int y guardo números sin decimales: 7, 0 o -3. Contar cafés, sí. Medio café, no: con decimales el programa no compila.</p>
+          <pre>int cafes = 7;
+int planta = -3;</pre>
+          <details>
+            <summary>¿Qué dato guardarías en un int?</summary>
+            <p><b>Las mesas del local.</b> Las mesas se cuentan enteras. El precio lleva decimales y el nombre es texto.</p>
+          </details>
+        </article>
+        <article id="double">
+          <h2>double</h2>
+          <p>Soy double y guardo números con decimales. Un aviso: los decimales van con punto, no con coma. Un café cuesta 1.50, no 1,50.</p>
+          <pre>double precio = 1.50;</pre>
+          <details>
+            <summary>Un café cuesta uno con cincuenta. ¿Cómo lo guardas?</summary>
+            <p><b>double precio = 1.50;.</b> Hace falta double para los decimales, y van con punto. La coma se usa para otras cosas.</p>
+          </details>
+        </article>
+        <article id="string">
+          <h2>String</h2>
+          <p>Soy String y guardo texto. Voy siempre entre comillas dobles y mi nombre empieza por S mayúscula. Sin comillas, Java busca un bote.</p>
+          <pre>String cafe = &quot;Moca&quot;;</pre>
+          <details>
+            <summary>Quieres guardar la palabra Moca. ¿Qué le falta a esta línea?</summary>
+            <pre>String cafe = Moca;</pre>
+            <p><b>Las comillas.</b> Sin comillas, Java cree que Moca es el nombre de un bote. Y no lo encuentra.</p>
+          </details>
+        </article>
+        <article id="boolean">
+          <h2>boolean</h2>
+          <p>Soy boolean y solo sé decir dos cosas: true (verdadero) o false (falso). Sin comillas y en minúsculas. El «depende» no me cabe.</p>
+          <pre>boolean abierto = true;
+boolean lleno = false;</pre>
+          <details>
+            <summary>¿Qué guardarías en un boolean?</summary>
+            <p><b>Si el bar está abierto.</b> Abierto o no abierto: dos respuestas posibles. Justo lo que cabe en un boolean.</p>
+          </details>
+        </article>
+        <article id="asignar">
+          <h2>Asignar</h2>
+          <p>Soy el signo =. No digo que dos cosas sean iguales: cojo lo de mi derecha y lo meto en el bote de mi izquierda. Siempre hacia la izquierda.</p>
+          <pre>int cafes = 2;
+int tazas = cafes; // copia 2
+cafes = 9; // tazas sigue en 2</pre>
+          <details>
+            <summary>¿Hacia dónde van los valores con el signo =?</summary>
+            <p><b>De derecha a izquierda.</b> Primero se mira lo de la derecha y luego se guarda en el bote de la izquierda.</p>
+          </details>
+        </article>
+        <article id="camelcase">
+          <h2>camelCase</h2>
+          <p>Los nombres de los botes van en minúscula y sin espacios. Si llevan dos palabras, la segunda empieza en mayúscula, como mi joroba.</p>
+          <pre>int cafesConLeche = 3;
+String nombreCliente = &quot;Ana&quot;;</pre>
+          <details>
+            <summary>¿Qué nombre le va mejor a un bote en Java?</summary>
+            <p><b>precioCafe.</b> Empieza en minúscula y la segunda palabra va en mayúscula. Con espacios no compila.</p>
+          </details>
+        </article>
+        <article id="final">
+          <h2>final</h2>
+          <p>Pongo un candado al bote: con final, el primer valor es para siempre. Si intentas cambiarlo, no compila. Mi etiqueta va en MAYÚSCULAS.</p>
+          <pre>final int MESAS = 12;
+// MESAS = 13;  &lt;- error</pre>
+          <details>
+            <summary>¿Qué hace final delante de un bote?</summary>
+            <p><b>Impide cambiar su valor.</b> Con final el valor se pone una vez y ya no se toca. Nada que ver con el final del programa.</p>
+          </details>
+        </article>
+        <article id="operadores">
+          <h2>Operadores</h2>
+          <p>Suma +, resta -, multiplica * y divide /. Igual que en clase: * y / van antes que + y -. Si quieres otro orden, usa paréntesis.</p>
+          <pre>int a = 2 + 3 * 2;    // 8
+int b = (2 + 3) * 2;  // 10</pre>
+          <details>
+            <summary>¿Qué signo multiplica en Java?</summary>
+            <p><b>*.</b> Se usa el asterisco. La x sería el nombre de un bote.</p>
+          </details>
+        </article>
+        <article id="division-entera">
+          <h2>División entera</h2>
+          <p>Entre dos enteros no doy decimales: los tiro. 7 / 2 da 3, no 3.5. ¿Quieres los decimales? Que uno de los dos los lleve: 7.0 / 2.</p>
+          <pre>int a = 7 / 2;         // 3
+double b = 7.0 / 2;    // 3.5</pre>
+          <details>
+            <summary>Repartes 7 cruasanes entre 2 con 7 / 2. ¿Qué te da Java?</summary>
+            <p><b>3.</b> Son dos enteros, así que el resultado es entero. El medio cruasán se tira, no se redondea.</p>
+          </details>
+        </article>
+        <article id="resto">
+          <h2>Resto %</h2>
+          <p>Soy lo que sobra al repartir. 7 entre 2 toca a 3 y sobra 1: 7 % 2 es 1. Si dividir entre 2 no deja resto, el número es par.</p>
+          <pre>int sobra = 7 % 2;  // 1
+int nada = 8 % 2;   // 0</pre>
+          <details>
+            <summary>Hay 7 galletas para 3 mesas, a partes iguales. ¿Qué te dice 7 % 3?</summary>
+            <p><b>Las que sobran.</b> Tocan a 2 y sobra 1, que es lo que da %. En Java no tiene que ver con porcentajes.</p>
+          </details>
+        </article>
+        <article id="y">
+          <h2>++ y --</h2>
+          <p>Soy el atajo de contar. cafes++ suma uno y cafes-- quita uno. Es lo mismo que cafes = cafes + 1, pero con menos dedos.</p>
+          <pre>int cafes = 2;
+cafes++;  // 3
+cafes--;  // 2</pre>
+          <details>
+            <summary>Entra un cliente más. ¿Cómo lo sumas a clientes?</summary>
+            <p><b>clientes++;.</b> ++ detrás del nombre suma uno al bote. Un solo + se queda esperando otro número.</p>
+          </details>
+        </article>
+        <article id="0485-ud1-21">
+          <h2>+=</h2>
+          <p>Echo más en el bote sin vaciarlo. caja += 5 es caja = caja + 5. Tengo hermanos: -= quita, *= multiplica y /= divide.</p>
+          <pre>int caja = 10;
+caja += 5;  // 15
+caja -= 3;  // 12</pre>
+          <details>
+            <summary>En la caja hay 10 € y pagan 5 €. ¿Qué línea los suma?</summary>
+            <p><b>caja += 5;.</b> += suma a lo que había. caja = 5 perdería los 10, y =+ guarda un 5: es un = y un +5.</p>
+          </details>
+        </article>
+        <article id="comparar">
+          <h2>Comparar</h2>
+          <p>Hago preguntas y contesto true o false. == ¿son iguales?, != ¿distintos?, &lt;, &gt;, &lt;= y &gt;=. Ojo: un solo = guarda, dos == preguntan.</p>
+          <pre>int edad = 18;
+boolean mayor = edad &gt;= 18;
+// mayor es true</pre>
+          <details>
+            <summary>Quieres saber si mesas vale 4. ¿Qué escribes?</summary>
+            <p><b>mesas == 4.</b> Dos iguales preguntan. Con uno solo no preguntas: metes un 4 en el bote.</p>
+          </details>
+        </article>
+        <article id="0485-ud1-23">
+          <h2>&amp;&amp; y ||</h2>
+          <p>Uno preguntas. &amp;&amp; es «y»: tienen que cumplirse las dos. || es «o»: con una basta. Y una ! delante le da la vuelta a la respuesta.</p>
+          <pre>boolean sol = true;
+boolean mesa = false;
+// sol &amp;&amp; mesa  -&gt; false
+// sol || mesa  -&gt; true</pre>
+          <details>
+            <summary>Sales a la terraza si hace sol y hay mesa. ¿Cómo se escribe?</summary>
+            <p><b>sol &amp;&amp; mesa.</b> Hacen falta las dos cosas, así que va &amp;&amp;. Con || te sentarías sin mesa o bajo la lluvia.</p>
+          </details>
+        </article>
+        <article id="0485-ud1-24">
+          <h2>(int)</h2>
+          <p>Soy un molde. Pongo (int) delante de un número con decimales y se los corto. No redondeo: 3.9 se queda en 3. Tú lo pides, yo corto.</p>
+          <pre>double precio = 3.9;
+int euros = (int) precio; // 3</pre>
+          <details>
+            <summary>¿Qué te da (int) 3.9?</summary>
+            <p><b>3.</b> El molde corta los decimales sin mirar si estaba cerca del 4. No redondea.</p>
+          </details>
+        </article>
+        <article id="println">
+          <h2>println</h2>
+          <p>Grito por la pantalla lo que pongas entre mis paréntesis y luego bajo a la línea de abajo. Un texto, con comillas; un bote, sin ellas.</p>
+          <pre>int cafes = 2;
+System.out.println(&quot;Hola&quot;);
+System.out.println(cafes); //2</pre>
+          <details>
+            <summary>Quieres que salga Hola en la pantalla. ¿Qué escribes?</summary>
+            <p><b>System.out.println(&quot;Hola&quot;);.</b> Hola es un texto y va con comillas. Y el nombre completo es System.out.println.</p>
+          </details>
+        </article>
+        <article id="print">
+          <h2>print</h2>
+          <p>Soy el hermano tranquilo de println. Escribo y me quedo en la misma línea, así que lo siguiente sale pegado a lo mío.</p>
+          <pre>System.out.print(&quot;Ca&quot;);
+System.out.print(&quot;fé&quot;);
+// sale: Café</pre>
+          <details>
+            <summary>¿En qué se diferencia print de println?</summary>
+            <p><b>En que no baja de línea.</b> Las dos últimas letras, ln, vienen de line: línea. println salta a la siguiente y print no.</p>
+          </details>
+        </article>
+        <article id="unir-texto">
+          <h2>Unir texto</h2>
+          <p>Con textos, el signo + no suma: pega. &quot;Mesa &quot; + 4 da &quot;Mesa 4&quot;. Si en medio hay un texto, lo de después también se pega.</p>
+          <pre>int n = 4;
+String s = &quot;Mesa &quot; + n;
+// Mesa 4</pre>
+          <details>
+            <summary>¿Qué texto sale de &quot;Mesa&quot; + 4?</summary>
+            <p><b>Mesa4.</b> Pega tal cual, sin poner espacios. Si quieres hueco, va dentro de las comillas: &quot;Mesa &quot;.</p>
+          </details>
+        </article>
+        <article id="n">
+          <h2>\n</h2>
+          <p>Soy un salto de línea metido en un texto. La barra \ avisa de que viene algo especial: \n baja de línea y \&quot; escribe unas comillas.</p>
+          <pre>System.out.print(&quot;Té\nCafé&quot;);
+// Té
+// Café</pre>
+          <details>
+            <summary>¿Qué hace \n dentro de un texto?</summary>
+            <p><b>Baja a la línea de abajo.</b> La barra convierte la n en una orden: salto de línea. No se ve, pero se nota.</p>
+          </details>
+        </article>
+        <article id="scanner">
+          <h2>Scanner</h2>
+          <p>Soy la oreja del programa: escucho lo que escribe la gente en el teclado. Me creas una vez y luego me vas pidiendo datos.</p>
+          <pre>Scanner sc =
+  new Scanner(System.in);
+int edad = sc.nextInt();</pre>
+          <details>
+            <summary>¿Para qué sirve un Scanner?</summary>
+            <p><b>Para leer del teclado.</b> Lee lo que escribe la persona. System.in quiere decir «lo que entra», o sea, el teclado.</p>
+          </details>
+        </article>
+        <article id="nextline">
+          <h2>nextLine</h2>
+          <p>Soy un Scanner y hay varias formas de pedirme cosas: nextInt() da un entero, nextDouble() un decimal y nextLine() la línea entera.</p>
+          <pre>String nombre = sc.nextLine();
+int edad = sc.nextInt();
+double t = sc.nextDouble();</pre>
+          <details>
+            <summary>Pides el nombre completo: «Ana Ruiz». ¿Con qué lo lees?</summary>
+            <p><b>Con nextLine().</b> nextLine() se lleva la línea entera, con sus espacios. nextInt() solo entiende enteros.</p>
+          </details>
+        </article>
+        <article id="import">
+          <h2>import</h2>
+          <p>Traigo herramientas que Java guarda en cajones. Scanner está en el cajón java.util. Mi línea va arriba del todo, antes que nada.</p>
+          <pre>import java.util.Scanner;
+// y debajo, tu programa</pre>
+          <details>
+            <summary>Usas Scanner y Java dice que no sabe qué es. ¿Qué falta?</summary>
+            <p><b>El import.</b> Scanner no viene a mano: está en java.util. Con el import le dices dónde buscarlo.</p>
+          </details>
+        </article>
+        <article id="error">
+          <h2>Error</h2>
+          <p>Hay dos momentos para fallar. Al compilar: falta un ; y no arranca. Al ejecutar: arranca y se para a medias, como al dividir 1 / 0.</p>
+          <pre>int a = 5     // no compila
+int b = 1 / 0; // se para aquí</pre>
+          <details>
+            <summary>Tu programa arranca, saluda y luego se para con un error. ¿Cuándo ha fallado?</summary>
+            <p><b>Al ejecutarse.</b> Si ha llegado a saludar, ya había compilado bien. El fallo ha salido en marcha.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Doña Compila. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

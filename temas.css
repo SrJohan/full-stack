@@ -1,0 +1,85 @@
+/* Páginas de cada tema: mismas piezas que la portada, pensadas para leer. */
+.tema header .escena .ancho {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 32px 0 48px;
+}
+.tema header .escena {
+  background-position: 50% 60%;
+}
+.tema header h1,
+.tema header p {
+  background: var(--tinta);
+  padding: 6px 16px 12px;
+}
+.tema header p {
+  max-width: 640px;
+}
+.tema .logo {
+  --l: 2;
+}
+.tema main {
+  display: grid;
+  gap: 40px;
+  padding: 40px 0 64px;
+}
+.tema main h2 {
+  font-size: 30px;
+}
+.tema nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+.tema nav a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.lista article {
+  display: grid;
+  gap: 12px;
+  background: var(--panel);
+  padding: 20px 22px 24px;
+  scroll-margin-top: 20px;
+  box-shadow: 0 0 0 4px var(--tinta);
+}
+.lista h2 {
+  color: var(--oro);
+}
+.lista summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: #ffd9e6;
+}
+.lista details p b {
+  color: var(--oro);
+  font-weight: 400;
+}
+.lista details pre {
+  margin-bottom: 10px;
+}
+.tema aside {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  background: var(--papel);
+  color: var(--tinta);
+  padding: 24px;
+}
+.tema aside a {
+  text-decoration: none;
+}
+.tema main section {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+}

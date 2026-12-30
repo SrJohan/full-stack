@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Despliegue de aplicaciones web: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Despliegue de aplicaciones web: 32 conceptos explicados en español, con ejemplos y preguntas. HTTP, DNS, puertos, proxies y servidores web." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/despliegue-de-aplicaciones-web/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Despliegue de aplicaciones web: 32 conceptos explicados" />
+    <meta property="og:description" content="Despliegue de aplicaciones web: 32 conceptos explicados en español, con ejemplos y preguntas. HTTP, DNS, puertos, proxies y servidores web." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/despliegue-de-aplicaciones-web/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Despliegue de aplicaciones web","item":"https://srjohan.github.io/full-stack/despliegue-de-aplicaciones-web/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/leviatan.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Despliegue de aplicaciones web</h1>
+          <p>HTTP, DNS, puertos, proxies y servidores web. Son las 32 cartas de «El puerto de salida», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#cliente-servidor">Cliente-servidor</a></li><li><a href="#http">HTTP</a></li><li><a href="#codigos-de-estado">Códigos de estado</a></li><li><a href="#dns">DNS</a></li><li><a href="#puerto">Puerto</a></li><li><a href="#url">URL</a></li><li><a href="#localhost">localhost</a></li><li><a href="#https">HTTPS</a></li><li><a href="#dos-niveles">Dos niveles</a></li><li><a href="#tres-niveles">Tres niveles</a></li><li><a href="#monolito">Monolito</a></li><li><a href="#microservicios">Microservicios</a></li><li><a href="#proxy-inverso">Proxy inverso</a></li><li><a href="#balanceador">Balanceador</a></li><li><a href="#escalado">Escalado</a></li><li><a href="#cdn">CDN</a></li><li><a href="#servidor-web">Servidor web</a></li><li><a href="#servidor-de-apps">Servidor de apps</a></li><li><a href="#estatico-y-dinamico">Estático y dinámico</a></li><li><a href="#instalar-servidor">Instalar servidor</a></li><li><a href="#systemctl">systemctl</a></li><li><a href="#registros">Registros</a></li><li><a href="#configuracion">Configuración</a></li><li><a href="#capas-de-la-app">Capas de la app</a></li><li><a href="#war">WAR</a></li><li><a href="#descriptor">Descriptor</a></li><li><a href="#entornos">Entornos</a></li><li><a href="#variables-de-entorno">Variables de entorno</a></li><li><a href="#contenedor">Contenedor</a></li><li><a href="#docker-run">Docker run</a></li><li><a href="#integracion-continua">Integración continua</a></li><li><a href="#puerto-ocupado">Puerto ocupado</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="cliente-servidor">
+          <h2>Cliente-servidor</h2>
+          <p>El cliente empieza con una petición y el servidor espera escuchando en un puerto. Antes resuelve el dominio, conecta, pide y recibe.</p>
+          <details>
+            <summary>Abres una web en el móvil. ¿Quién dice «hola» primero?</summary>
+            <p><b>El cliente, con una petición.</b> En este modelo el cliente pide y el servidor responde. El servidor espera a que le pregunten.</p>
+          </details>
+        </article>
+        <article id="http">
+          <h2>HTTP</h2>
+          <p>Soy HTTP: sin estado, no recuerdo peticiones. Para enviar datos, POST. Códigos 4xx, culpa del cliente; 5xx, del servidor.</p>
+          <details>
+            <summary>HTTP tiene memoria de pez: es sin estado. ¿Qué significa?</summary>
+            <p><b>No recuerda peticiones previas.</b> Cada petición va por su cuenta. Para recordar al usuario se usan cookies o sesiones.</p>
+          </details>
+        </article>
+        <article id="codigos-de-estado">
+          <h2>Códigos de estado</h2>
+          <p>200 todo bien; 301 movido para siempre; 401 faltan usuario y clave; 403 prohibido; 404 no existe; 500 o 503, falla el servidor.</p>
+          <details>
+            <summary>Entras sin clave en una zona privada. ¿Qué código te cae?</summary>
+            <p><b>401.</b> 401 indica que falta autenticación. Con 403 ya te conoce pero no te deja.</p>
+          </details>
+        </article>
+        <article id="dns">
+          <h2>DNS</h2>
+          <p>Soy el DNS: me das un dominio y te doy su IP. Si tras una mudanza apunto a la antigua, se sigue llegando al servidor viejo.</p>
+          <pre>dig +short ejemplo.com</pre>
+          <details>
+            <summary>El DNS es la agenda de internet. ¿Qué te da al pedir tienda.es?</summary>
+            <p><b>Su dirección IP.</b> El DNS traduce nombres a direcciones IP para poder conectar.</p>
+          </details>
+        </article>
+        <article id="puerto">
+          <h2>Puerto</h2>
+          <p>El puerto dice qué programa contesta. 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS y 3306 MySQL.</p>
+          <details>
+            <summary>HTTPS tiene una puerta fija de fábrica. ¿Cuál?</summary>
+            <p><b>El puerto 443.</b> 443 es para HTTPS, 80 para HTTP y 21 para FTP.</p>
+          </details>
+        </article>
+        <article id="url">
+          <h2>URL</h2>
+          <p>Soy la URL: protocolo, dominio, puerto, ruta, consulta tras ? y fragmento tras #. El fragmento no se envía al servidor.</p>
+          <pre>https://tienda.es:443/ropa
+?talla=M#fotos</pre>
+          <details>
+            <summary>En https://tienda.es/ropa?talla=M, el ?talla=M presume. ¿Qué es?</summary>
+            <p><b>La cadena de consulta.</b> Va tras la ? y pasa parámetros a la página.</p>
+          </details>
+        </article>
+        <article id="localhost">
+          <h2>localhost</h2>
+          <p>localhost es siempre tu propia máquina: para tu compañero es la suya. Escuchar en 0.0.0.0 abre todas las interfaces.</p>
+          <details>
+            <summary>Escribes localhost en el navegador. ¿A qué máquina llamas?</summary>
+            <p><b>A la tuya.</b> Es el nombre de bucle local, 127.0.0.1. No sale a la red.</p>
+          </details>
+        </article>
+        <article id="https">
+          <h2>HTTPS</h2>
+          <p>HTTPS es HTTP cifrado con TLS. El certificado prueba quién es el servidor. Un espía ve con quién hablas, no lo que dices.</p>
+          <details>
+            <summary>A HTTP le ponen escudo y pasa a HTTPS. ¿Qué gana?</summary>
+            <p><b>Cifrado con TLS.</b> Los datos viajan cifrados y el servidor se identifica con un certificado.</p>
+          </details>
+        </article>
+        <article id="dos-niveles">
+          <h2>Dos niveles</h2>
+          <p>Dos niveles: el cliente habla directo con los datos y lleva la lógica, difícil de actualizar y proteger. Tres: capa intermedia.</p>
+          <details>
+            <summary>Dos niveles: el cliente va sin intermediarios. ¿Con quién habla?</summary>
+            <p><b>Directamente con los datos.</b> Cliente y base de datos, sin capa intermedia de lógica.</p>
+          </details>
+        </article>
+        <article id="tres-niveles">
+          <h2>Tres niveles</h2>
+          <p>Tres niveles: presentación, lo que se ve; negocio, las reglas; datos, guardar. Cada uno escala y cambia por separado.</p>
+          <details>
+            <summary>Cambias de base de datos en una app de tres niveles. ¿Qué capa tocas más?</summary>
+            <p><b>La de acceso a datos.</b> El resto solo habla con ella, así que apenas se entera.</p>
+          </details>
+        </article>
+        <article id="monolito">
+          <h2>Monolito</h2>
+          <p>Soy el monolito: todo se despliega junto y un fallo puede tumbarlo todo. Aun así, para un proyecto pequeño soy buena idea.</p>
+          <details>
+            <summary>El monolito es una pieza entera. ¿Qué lo define?</summary>
+            <p><b>Todo se despliega junto.</b> La aplicación es una sola unidad de despliegue.</p>
+          </details>
+        </article>
+        <article id="microservicios">
+          <h2>Microservicios</h2>
+          <p>Somos microservicios: hablamos por APIs o mensajes y puedes replicar solo el que sufre. A cambio, más red y más que vigilar.</p>
+          <details>
+            <summary>Las reservas reciben un aluvión de visitas. ¿Qué te dejan hacer los microservicios?</summary>
+            <p><b>Replicar solo reservas.</b> Cada servicio se escala y despliega por separado.</p>
+          </details>
+        </article>
+        <article id="proxy-inverso">
+          <h2>Proxy inverso</h2>
+          <p>Soy el proxy inverso: recibo las peticiones y las reenvío según dominio o ruta. A menudo me encargo yo del cifrado TLS.</p>
+          <details>
+            <summary>El proxy inverso es el recepcionista. ¿Qué hace?</summary>
+            <p><b>Recibe y reenvía a servidores.</b> Está delante de los servidores y el cliente solo lo ve a él.</p>
+          </details>
+        </article>
+        <article id="balanceador">
+          <h2>Balanceador</h2>
+          <p>Soy el balanceador: reparto por turnos (round robin), al menos ocupado o por IP. Si un servidor cae, dejo de mandarle gente.</p>
+          <details>
+            <summary>El balanceador reparte cartas. ¿Qué consigue?</summary>
+            <p><b>Repartir peticiones.</b> Distribuye el tráfico entre varios servidores iguales.</p>
+          </details>
+        </article>
+        <article id="escalado">
+          <h2>Escalado</h2>
+          <p>Vertical: más potencia a una máquina. Horizontal: más máquinas, aguanta caídas, pero las sesiones en memoria no se comparten.</p>
+          <details>
+            <summary>Le pones más RAM a tu único servidor. ¿Qué tipo de escalado es?</summary>
+            <p><b>Vertical.</b> Vertical es dar más recursos a una máquina; horizontal, añadir máquinas.</p>
+          </details>
+        </article>
+        <article id="cdn">
+          <h2>CDN</h2>
+          <p>Soy la CDN: sirvo copias de imágenes y archivos fijos cerca del usuario. Si cambian, invalídame o cambia el nombre.</p>
+          <details>
+            <summary>La CDN tiene copias repartidas por el mundo. ¿Qué hace con ellas?</summary>
+            <p><b>Sirve copias cercanas al usuario.</b> Reparte contenido desde nodos próximos y reduce la latencia.</p>
+          </details>
+        </article>
+        <article id="servidor-web">
+          <h2>Servidor web</h2>
+          <p>Apache, con módulos, y Nginx, web y proxy, sirven archivos fijos: leen logo.png y lo envían. Tomcat es Java y Node, JavaScript.</p>
+          <details>
+            <summary>Apache y Nginx son buenos repartidores. ¿De qué son ideales?</summary>
+            <p><b>Servir archivos estáticos.</b> Entregan HTML, CSS, imágenes y reenvían lo dinámico.</p>
+          </details>
+        </article>
+        <article id="servidor-de-apps">
+          <h2>Servidor de apps</h2>
+          <p>Un servidor de aplicaciones ejecuta lógica: Tomcat corre los .war de Java. Lo habitual es Nginx delante y Tomcat detrás.</p>
+          <details>
+            <summary>El servidor de aplicaciones no solo reparte archivos. ¿Qué hace además?</summary>
+            <p><b>Ejecutar la lógica.</b> Genera contenido dinámico ejecutando código.</p>
+          </details>
+        </article>
+        <article id="estatico-y-dinamico">
+          <h2>Estático y dinámico</h2>
+          <p>Estático: igual para todos y rápido, como el CSS o el logo. Dinámico: se calcula, como un saldo. La caché aligera lo que repite.</p>
+          <details>
+            <summary>Una carrera de servir archivos. ¿Cuál llega antes?</summary>
+            <p><b>Un archivo estático.</b> No hay que ejecutar nada ni consultar datos.</p>
+          </details>
+        </article>
+        <article id="instalar-servidor">
+          <h2>Instalar servidor</h2>
+          <p>En Debian o Ubuntu se instala con apt. Si luego abres http://localhost, sale la página de bienvenida.</p>
+          <pre>sudo apt install apache2
+sudo apt install nginx</pre>
+          <details>
+            <summary>Vas a instalar Apache en Debian o Ubuntu. ¿Qué tecleas?</summary>
+            <p><b>sudo apt install apache2.</b> El paquete se llama apache2 y apt lo descarga con sus dependencias.</p>
+          </details>
+        </article>
+        <article id="systemctl">
+          <h2>systemctl</h2>
+          <p>Soy systemctl: start arranca ya, enable al encender, reload relee la configuración sin cortar y status dice cómo está.</p>
+          <pre>sudo systemctl start apache2
+sudo systemctl reload apache2</pre>
+          <details>
+            <summary>Le pides systemctl start apache2. ¿Qué hace?</summary>
+            <p><b>Arranca el servicio ahora.</b> start lo pone en marcha. Para que arranque solo al encender se usa enable.</p>
+          </details>
+        </article>
+        <article id="registros">
+          <h2>Registros</h2>
+          <p>Somos los registros: el de errores explica un 500; el de accesos apunta cada petición recibida.</p>
+          <pre>tail -f error.log</pre>
+          <details>
+            <summary>La web grita error 500. ¿Dónde miras primero?</summary>
+            <p><b>En el log de errores.</b> El log de errores recoge el motivo del fallo en el servidor.</p>
+          </details>
+        </article>
+        <article id="configuracion">
+          <h2>Configuración</h2>
+          <p>Antes de recargar, comprueba la configuración. En Debian, Apache guarda los sitios en /etc/apache2/sites-available.</p>
+          <pre>sudo nginx -t
+apachectl configtest</pre>
+          <details>
+            <summary>Editaste Nginx y no te fías. ¿Cómo compruebas antes de recargar?</summary>
+            <p><b>sudo nginx -t.</b> -t valida la sintaxis sin aplicar los cambios.</p>
+          </details>
+        </article>
+        <article id="capas-de-la-app">
+          <h2>Capas de la app</h2>
+          <p>MVC en capas: la vista es HTML y plantillas; el controlador atiende y elige vista; el modelo, datos y reglas. Se cambian aparte.</p>
+          <details>
+            <summary>Ordenar el código por capas compensa. ¿Qué ventaja da?</summary>
+            <p><b>Cambiar una sin romper otras.</b> Cada capa tiene una tarea clara y se puede probar aparte.</p>
+          </details>
+        </article>
+        <article id="war">
+          <h2>WAR</h2>
+          <p>Soy el WAR, una web Java empaquetada. Si me copias en webapps de Tomcat, me despliego solo.</p>
+          <pre>WEB-INF/web.xml  descriptor
+WEB-INF/classes  clases
+WEB-INF/lib  librerías .jar</pre>
+          <details>
+            <summary>El WAR es la maleta de una web Java. ¿Qué es?</summary>
+            <p><b>Una web Java empaquetada.</b> Contiene clases, librerías, páginas y configuración en un solo archivo.</p>
+          </details>
+        </article>
+        <article id="descriptor">
+          <h2>Descriptor</h2>
+          <p>El descriptor clásico es web.xml y vive en WEB-INF. Cada etiqueta XML se cierra con / en la segunda.</p>
+          <pre>&lt;url-pattern&gt;/hola
+&lt;/url-pattern&gt;</pre>
+          <details>
+            <summary>La app Java trae una hoja de instrucciones. ¿Cómo se llama?</summary>
+            <p><b>web.xml.</b> Declara servlets, rutas, filtros y parámetros.</p>
+          </details>
+        </article>
+        <article id="entornos">
+          <h2>Entornos</h2>
+          <p>Un cambio pasa por desarrollo, pruebas, preproducción y producción, donde un fallo afecta a la gente. Cambia la config, no el código.</p>
+          <details>
+            <summary>Alguien quiere probar directamente en producción. ¿Por qué no?</summary>
+            <p><b>Un fallo afecta a usuarios.</b> Producción es donde trabaja la gente de verdad.</p>
+          </details>
+        </article>
+        <article id="variables-de-entorno">
+          <h2>Variables de entorno</h2>
+          <p>Las claves van en variables de entorno. El .env se añade a .gitignore; si un secreto ya se publicó, hay que cambiarlo.</p>
+          <details>
+            <summary>La clave de la base de datos necesita escondite. ¿Dónde la pones?</summary>
+            <p><b>En una variable de entorno.</b> Así no acaba en el repositorio y cambia según el entorno.</p>
+          </details>
+        </article>
+        <article id="contenedor">
+          <h2>Contenedor</h2>
+          <p>Dockerfile es la receta, la imagen la plantilla y el contenedor una copia en marcha. Comparte núcleo y va igual en todas partes.</p>
+          <details>
+            <summary>«En mi máquina funciona», dice alguien. ¿Qué resuelve un contenedor?</summary>
+            <p><b>Misma app en cualquier equipo.</b> Empaqueta la aplicación con sus dependencias y configuración de ejecución.</p>
+          </details>
+        </article>
+        <article id="docker-run">
+          <h2>Docker run</h2>
+          <p>-p publica puertos: fuera:dentro. docker ps lista los que están en marcha. Sin volumen, al borrarme se pierden mis datos.</p>
+          <pre>docker run -p 8080:80 nginx</pre>
+          <details>
+            <summary>Pregunta a Docker qué está corriendo. ¿Qué hace docker ps?</summary>
+            <p><b>Lista contenedores en marcha.</b> docker ps lista lo que está en marcha; con -a muestra también lo parado.</p>
+          </details>
+        </article>
+        <article id="integracion-continua">
+          <h2>Integración continua</h2>
+          <p>Integración continua: cada cambio se prueba al subirlo: bajar, instalar, probar y desplegar. Si falla, se arregla antes.</p>
+          <details>
+            <summary>La integración continua no deja pasar ni una. ¿Qué hace?</summary>
+            <p><b>Probar cada cambio al subirlo.</b> Compila y ejecuta pruebas automáticamente para detectar fallos pronto.</p>
+          </details>
+        </article>
+        <article id="puerto-ocupado">
+          <h2>Puerto ocupado</h2>
+          <p>&quot;Address already in use&quot;: otro programa ya usa ese puerto. Míralo con ss y usa otro, como el 8080.</p>
+          <pre>sudo ss -tlnp</pre>
+          <details>
+            <summary>Apache no arranca: «Address already in use». ¿Qué ha pasado?</summary>
+            <p><b>Otro programa se le adelantó.</b> Dos programas no pueden escuchar en el mismo número a la vez.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Leviatán Monolito. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Python desde cero: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Python desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Variables, tipos, textos e impresión en Python." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/python-desde-cero/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Python desde cero: 32 conceptos explicados" />
+    <meta property="og:description" content="Python desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Variables, tipos, textos e impresión en Python." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/python-desde-cero/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Python desde cero","item":"https://srjohan.github.io/full-stack/python-desde-cero/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/madrepiton.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Python desde cero</h1>
+          <p>Variables, tipos, textos e impresión en Python. Son las 32 cartas de «El nido de la pitón», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#python">Python</a></li><li><a href="#consola">Consola</a></li><li><a href="#comentario">Comentario</a></li><li><a href="#sangria">Sangría</a></li><li><a href="#pip">pip</a></li><li><a href="#entorno-virtual">Entorno virtual</a></li><li><a href="#import">import</a></li><li><a href="#name">__name__</a></li><li><a href="#variable">Variable</a></li><li><a href="#snake-case">snake_case</a></li><li><a href="#constante">Constante</a></li><li><a href="#asignacion-multiple">Asignación múltiple</a></li><li><a href="#cmo316-ud1-13">+=</a></li><li><a href="#none">None</a></li><li><a href="#is">is</a></li><li><a href="#int">int</a></li><li><a href="#float">float</a></li><li><a href="#y">// y %</a></li><li><a href="#str">str</a></li><li><a href="#bool">bool</a></li><li><a href="#type">type()</a></li><li><a href="#conversion">Conversión</a></li><li><a href="#print">print</a></li><li><a href="#input">input</a></li><li><a href="#f-string">f-string</a></li><li><a href="#2f">:.2f</a></li><li><a href="#n">\n</a></li><li><a href="#indice">Índice</a></li><li><a href="#rebanada">Rebanada</a></li><li><a href="#len">len()</a></li><li><a href="#del">del</a></li><li><a href="#precedencia">Precedencia</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="python">
+          <h2>Python</h2>
+          <p>Soy el intérprete: leo tu archivo .py de arriba abajo y hago lo que pone. En la consola &gt;&gt;&gt; pruebo cosas sueltas al momento.</p>
+          <pre>print(&quot;uno&quot;)   # primero
+print(&quot;dos&quot;)   # después</pre>
+          <details>
+            <summary>Ya has escrito tu programa. ¿Quién lo lee y hace lo que pone?</summary>
+            <p><b>El intérprete de Python.</b> El intérprete es el programa que lee tu código y lo obedece, línea a línea y de arriba abajo.</p>
+          </details>
+        </article>
+        <article id="consola">
+          <h2>Consola</h2>
+          <p>Soy la consola &gt;&gt;&gt;: me escribes una cuenta y contesto al vuelo. En un archivo .py, en cambio, si no hay print me callo.</p>
+          <pre>&gt;&gt;&gt; 2 + 3
+5
+print(2 + 3)   # en un .py</pre>
+          <details>
+            <summary>En la consola &gt;&gt;&gt; escribes 2 + 3 y pulsas Intro. ¿Qué pasa?</summary>
+            <p><b>Te contesta 5.</b> La consola contesta al momento. Es como una calculadora con muchas ganas de charlar.</p>
+          </details>
+        </article>
+        <article id="comentario">
+          <h2>Comentario</h2>
+          <p>Soy el comentario. Empiezo con # y Python pasa de mí. Sirvo para dejar notas a humanos o para apagar una línea sin borrarla.</p>
+          <pre>x = 4
+# x = 9   &lt;- ni caso
+print(x)   # 4</pre>
+          <details>
+            <summary>Una línea empieza por #. ¿Qué hace Python con ella?</summary>
+            <p><b>La ignora.</b> Eso es un comentario: una nota para quien lee el código. Python pasa de largo.</p>
+          </details>
+        </article>
+        <article id="sangria">
+          <h2>Sangría</h2>
+          <p>Soy la sangría, 4 espacios de hueco. Lo que va metido bajo un if es suyo. Sin hueco donde toca, Python se planta.</p>
+          <pre>if False:
+    print(&quot;A&quot;)  # dentro
+print(&quot;B&quot;)      # fuera: B</pre>
+          <details>
+            <summary>¿Cómo sabe Python qué líneas van dentro de un if?</summary>
+            <p><b>Por el hueco del principio.</b> Las líneas metidas hacia dentro forman el bloque. Ese hueco se llama sangría y lo normal son 4 espacios.</p>
+          </details>
+        </article>
+        <article id="pip">
+          <h2>pip</h2>
+          <p>Soy pip, el repartidor. En la terminal me pides un paquete y lo instalo. Para usarlo en tu programa, además, hay que importarlo.</p>
+          <pre>pip install requests
+import requests  # en tu .py</pre>
+          <details>
+            <summary>Necesitas un paquete que no viene con Python. ¿Con qué lo instalas?</summary>
+            <p><b>Con pip.</b> pip es el repartidor de Python: descarga el paquete que le pidas y lo instala.</p>
+          </details>
+        </article>
+        <article id="entorno-virtual">
+          <h2>Entorno virtual</h2>
+          <p>Soy el entorno virtual: una caja por proyecto para sus paquetes. Primero me creas, me activas, instalas y ejecutas.</p>
+          <pre>python -m venv .venv
+# activar
+pip install requests
+python juego.py</pre>
+          <details>
+            <summary>Dos proyectos necesitan paquetes distintos. ¿Qué les pones para que no se mezclen?</summary>
+            <p><b>Un entorno virtual a cada uno.</b> Un entorno virtual es una caja aparte: cada proyecto guarda ahí sus paquetes y no molesta al otro.</p>
+          </details>
+        </article>
+        <article id="import">
+          <h2>import</h2>
+          <p>Soy import y traigo código ya hecho. math sabe mates y random, azar. Con from traigo una sola cosa.</p>
+          <pre>import math
+math.sqrt(16)      # 4.0
+from random import randint</pre>
+          <details>
+            <summary>Quieres usar las funciones del módulo math. ¿Qué escribes antes?</summary>
+            <p><b>import math.</b> import trae un módulo, que es código ya hecho, para que no tengas que escribirlo tú.</p>
+          </details>
+        </article>
+        <article id="name">
+          <h2>__name__</h2>
+          <p>Me llamo __name__. En el archivo que lanzas valgo &quot;__main__&quot;. Si otro lo importa, no, y lo que va en ese if se salta.</p>
+          <pre>print(&quot;hola&quot;)    # siempre
+if __name__ == &quot;__main__&quot;:
+    print(&quot;main&quot;)</pre>
+          <details>
+            <summary>Ejecutas tu archivo directamente. ¿Qué pone Python en __name__?</summary>
+            <p><b>&quot;__main__&quot;.</b> Python marca así el archivo que has lanzado tú. __main__ significa: este es el principal.</p>
+          </details>
+        </article>
+        <article id="variable">
+          <h2>Variable</h2>
+          <p>Soy una variable: una etiqueta. A la izquierda el nombre, a la derecha el valor. Me puedes cambiar, y copiar no me ata a la otra.</p>
+          <pre>vidas = 3
+vidas = vidas - 1  # 2
+b = vidas  # b se queda 2</pre>
+          <details>
+            <summary>Quieres guardar que tienes 3 vidas. ¿Qué escribes?</summary>
+            <p><b>vidas = 3.</b> Nombre, signo igual y valor. A la izquierda la etiqueta y a la derecha lo que guardas.</p>
+          </details>
+        </article>
+        <article id="snake-case">
+          <h2>snake_case</h2>
+          <p>Soy snake_case: minúsculas y guion bajo. No empiezo por número ni llevo espacios ni guion. Y distingo Oro de oro.</p>
+          <pre>mis_vidas = 3   # bien
+2vidas = 3      # mal
+Oro = 1
+oro = 2   # son dos</pre>
+          <details>
+            <summary>Quieres una variable para los puntos totales. ¿Qué nombre va al estilo Python?</summary>
+            <p><b>puntos_totales.</b> En Python las variables van en minúsculas y las palabras se unen con _. Se llama snake_case, como la serpiente.</p>
+          </details>
+        </article>
+        <article id="constante">
+          <h2>Constante</h2>
+          <p>SOY UNA CONSTANTE, escrita en mayúsculas. Pido que no me toquen, pero es un aviso: Python me deja cambiar igual.</p>
+          <pre>IVA = 21
+IVA = 10
+print(IVA)   # 10</pre>
+          <details>
+            <summary>Ves la variable MAX_VIDAS en mayúsculas. ¿Qué te quiere decir?</summary>
+            <p><b>Que no la cambies.</b> Las mayúsculas avisan a las personas: este valor es fijo. Es una constante.</p>
+          </details>
+        </article>
+        <article id="asignacion-multiple">
+          <h2>Asignación múltiple</h2>
+          <p>Soy el reparto: varios nombres y varios valores de golpe, en orden. Sirvo hasta para intercambiar dos variables.</p>
+          <pre>x, y = 1, 2
+x, y = y, x    # x=2, y=1
+a = b = 5      # los dos 5</pre>
+          <details>
+            <summary>¿Qué hace la línea x, y = 1, 2?</summary>
+            <p><b>x vale 1 e y vale 2.</b> Se reparten en orden: el primer valor para el primer nombre y el segundo para el segundo.</p>
+          </details>
+        </article>
+        <article id="cmo316-ud1-13">
+          <h2>+=</h2>
+          <p>Soy +=, sumo sobre lo que ya había. -= resta. Aquí no existe ++, así que para subir uno me llamas con un 1.</p>
+          <pre>n = 10
+n += 5    # 15
+n -= 3    # 12
+n += 1    # 13</pre>
+          <details>
+            <summary>Tienes puntos y ganas 5 más. ¿Qué escribes?</summary>
+            <p><b>puntos += 5.</b> += suma sobre lo que ya había. Con = perderías los puntos que tenías, y eso duele.</p>
+          </details>
+        </article>
+        <article id="none">
+          <h2>None</h2>
+          <p>Soy None: aquí no hay nada. No soy el 0 ni el texto &quot;&quot;. Para saber si algo soy yo, pregunta con is None.</p>
+          <pre>premio = None
+if premio is None:
+    print(premio)   # None</pre>
+          <details>
+            <summary>¿Qué valor usa Python para decir «aquí no hay nada»?</summary>
+            <p><b>None.</b> None es la caja vacía. El 0 es un número y &quot;nada&quot; es un texto, así que ahí sí hay algo.</p>
+          </details>
+        </article>
+        <article id="is">
+          <h2>is</h2>
+          <p>Somos los preguntones: == ¿valen igual?, != ¿distinto?, is ¿es el mismo objeto? Un = solo guarda, no pregunta.</p>
+          <pre>vidas = 3
+vidas == 5   # False
+vidas != 5   # True</pre>
+          <details>
+            <summary>¿Qué pregunta hace el signo == ?</summary>
+            <p><b>¿Valen lo mismo?.</b> Un = guarda un valor. Dos == preguntan si dos cosas valen igual, y contestan True o False.</p>
+          </details>
+        </article>
+        <article id="int">
+          <h2>int</h2>
+          <p>Soy int, el número sin decimales. Puedo ser enorme sin romperme. Si me pasas un 7.9 con int(), le corto la cola.</p>
+          <pre>7          # int
+int(7.9)   # 7
+10 ** 100  # sin problema</pre>
+          <details>
+            <summary>¿Cuál de estos es un número entero, un int?</summary>
+            <p><b>7.</b> int es un número sin decimales. Con punto es float y con comillas es texto.</p>
+          </details>
+        </article>
+        <article id="float">
+          <h2>float</h2>
+          <p>Soy float, con punto decimal, nunca coma. La división / me saca a mí siempre. Y guardo con un pelín de error.</p>
+          <pre>2.5
+6 / 3             # 2.0
+0.1 + 0.2 == 0.3  # False</pre>
+          <details>
+            <summary>¿Cuál de estos es un número con decimales, un float?</summary>
+            <p><b>2.5.</b> Los decimales se escriben con punto, no con coma. Entre comillas sería un texto.</p>
+          </details>
+        </article>
+        <article id="y">
+          <h2>// y %</h2>
+          <p>Somos // y %: yo digo cuántas veces cabe entero y mi colega, lo que sobra. Si n % 2 da 0, es par.</p>
+          <pre>17 // 5   # 3 bolsas
+17 % 5    # sobran 2
+8 % 2     # 0: par</pre>
+          <details>
+            <summary>Repartes 7 gemas entre 2. ¿Qué te dice 7 % 2?</summary>
+            <p><b>Las que sobran.</b> % da el resto. A 3 gemas cada uno sobra 1. Para lo que toca a cada uno está //.</p>
+          </details>
+        </article>
+        <article id="str">
+          <h2>str</h2>
+          <p>Soy str, texto entre comillas. Aunque lleve cifras, no sumo: + me pega y * me repite.</p>
+          <pre>&quot;7&quot;         # texto
+&quot;3&quot; + &quot;4&quot;   # &quot;34&quot;
+&quot;ja&quot; * 3    # &quot;jajaja&quot;</pre>
+          <details>
+            <summary>¿Cuál de estos es un texto, un str?</summary>
+            <p><b>&quot;7&quot;.</b> Las comillas convierten cualquier cosa en texto. Con ellas, el 7 ya no sirve para hacer cuentas.</p>
+          </details>
+        </article>
+        <article id="bool">
+          <h2>bool</h2>
+          <p>Soy bool: True o False. El 0, el texto &quot;&quot; y None cuentan como False. Cualquier otra cosa con algo, como True.</p>
+          <pre>bool(5)        # True
+bool(0)        # False
+bool(&quot;False&quot;)  # True</pre>
+          <details>
+            <summary>¿Qué dos valores puede tener un bool?</summary>
+            <p><b>True y False.</b> Un bool es un verdadero o falso. Se escriben True y False, con mayúscula.</p>
+          </details>
+        </article>
+        <article id="type">
+          <h2>type()</h2>
+          <p>Soy type(): leo la etiqueta del bote: int, float, str o bool. Mi prima isinstance pregunta si es de un tipo.</p>
+          <pre>type(4.2)   # float
+type(&quot;42&quot;)  # str
+isinstance(5, int)  # True</pre>
+          <details>
+            <summary>No sabes qué es x. ¿Qué función te dice su tipo?</summary>
+            <p><b>type(x).</b> type contesta si es int, float, str, bool... Como mirar la etiqueta de un bote.</p>
+          </details>
+        </article>
+        <article id="conversion">
+          <h2>Conversión</h2>
+          <p>Soy la conversión. int() hace número de un texto con cifras y str() hace texto. Python no mezcla solo.</p>
+          <pre>int(&quot;5&quot;) + 1        # 6
+&quot;Nivel &quot; + str(3)   # ok
+&quot;Nivel &quot; + 3        # error</pre>
+          <details>
+            <summary>Tienes el texto &quot;5&quot; y quieres hacer cuentas. ¿Qué usas?</summary>
+            <p><b>int(&quot;5&quot;).</b> int() convierte un texto con cifras en un número entero. str() hace el camino contrario.</p>
+          </details>
+        </article>
+        <article id="print">
+          <h2>print</h2>
+          <p>Soy print, el altavoz. Entre una cosa y otra pongo un espacio, salvo que me des otro separador con sep.</p>
+          <pre>print(&quot;oro&quot;, 5)   # oro 5
+print(1, 2, sep=&quot;-&quot;) # 1-2</pre>
+          <details>
+            <summary>¿Qué función muestra algo en la pantalla?</summary>
+            <p><b>print.</b> print es el altavoz del programa. input pregunta e import trae módulos.</p>
+          </details>
+        </article>
+        <article id="input">
+          <h2>input</h2>
+          <p>Soy input: pregunto y espero a tu Intro. Lo que escribas me lo llevo como texto, aunque sea un número.</p>
+          <pre>edad = input(&quot;Edad: &quot;)
+# escribes 7: edad es &quot;7&quot;
+print(int(edad) + 1)  # 8</pre>
+          <details>
+            <summary>¿Qué función pregunta algo y espera a que escribas?</summary>
+            <p><b>input.</b> input para el programa hasta que pulsas Intro y te da lo que hayas escrito.</p>
+          </details>
+        </article>
+        <article id="f-string">
+          <h2>f-string</h2>
+          <p>Soy la f-string: con la f delante, lo que va entre llaves se calcula. Sin la f, las llaves salen tal cual.</p>
+          <pre>v = 3
+f&quot;Vidas: {v}&quot;   # Vidas: 3
+f&quot;{2 + 3}&quot;      # 5
+&quot;{v}&quot;           # {v}</pre>
+          <details>
+            <summary>Ahora vidas vale 3. ¿Qué imprime este código?</summary>
+            <pre>vidas = 3
+print(f&quot;Vidas: {vidas}&quot;)</pre>
+            <p><b>Vidas: 3.</b> La f antes de las comillas cambia {vidas} por su valor.</p>
+          </details>
+        </article>
+        <article id="2f">
+          <h2>:.2f</h2>
+          <p>Soy :.2f, el recortador. Dentro de las llaves de una f-string, enseño siempre dos decimales.</p>
+          <pre>x = 3.14159
+f&quot;{x:.2f}&quot;   # 3.14
+f&quot;{5:.2f}&quot;   # 5.00</pre>
+          <details>
+            <summary>Un precio sale como 3.14159. ¿Qué pones para ver solo dos decimales?</summary>
+            <p><b>:.2f.</b> Dentro de las llaves de una f-string, :.2f significa: enséñalo con dos decimales.</p>
+          </details>
+        </article>
+        <article id="n">
+          <h2>\n</h2>
+          <p>Soy \, la barra mágica: cambio lo que viene detrás. Con una r delante del texto, pierdo la magia.</p>
+          <pre>&quot;a\nb&quot;    # dos líneas
+&quot;a\tb&quot;    # tabulador
+&quot;\&quot;&quot; &quot;\\&quot;  # comilla y barra
+r&quot;C:\no&quot;  # tal cual</pre>
+          <details>
+            <summary>Dentro de un texto, ¿qué hace \n?</summary>
+            <p><b>Salta de línea.</b> \n es un Intro metido dentro del texto. La n viene de «nueva línea».</p>
+          </details>
+        </article>
+        <article id="indice">
+          <h2>Índice</h2>
+          <p>Soy la posición. Empiezo a contar en 0. Con negativos cuento desde el final: -1 es la última letra.</p>
+          <pre>s = &quot;sol&quot;
+s[0]    # &quot;s&quot;
+s[1]    # &quot;o&quot;
+s[-1]   # &quot;l&quot;</pre>
+          <details>
+            <summary>En el texto &quot;rata&quot;, ¿qué número tiene la primera letra?</summary>
+            <p><b>0.</b> Python empieza a contar en 0. La primera letra es la 0 y la segunda la 1.</p>
+          </details>
+        </article>
+        <article id="rebanada">
+          <h2>Rebanada</h2>
+          <p>Soy la rebanada: [desde:hasta] corta un trozo y el final no entra. Con ::-1 camino hacia atrás.</p>
+          <pre>s = &quot;serpiente&quot;
+s[0:3]     # &quot;ser&quot;
+&quot;abc&quot;[::-1]  # &quot;cba&quot;</pre>
+          <details>
+            <summary>Quieres un trozo de un texto, no una sola letra. ¿Qué escribes?</summary>
+            <p><b>s[0:3].</b> Entre corchetes y con dos puntos: desde dónde y hasta dónde. Eso es una rebanada.</p>
+          </details>
+        </article>
+        <article id="len">
+          <h2>len()</h2>
+          <p>Soy len: cuento caracteres, espacios incluidos. La última posición es siempre mi resultado menos 1.</p>
+          <pre>len(&quot;sol&quot;)   # 3
+len(&quot;a b&quot;)   # 3
+s[len(s) - 1]  # la última</pre>
+          <details>
+            <summary>¿Qué función cuenta cuántas letras tiene un texto?</summary>
+            <p><b>len.</b> len viene de length, longitud. len(&quot;sol&quot;) da 3.</p>
+          </details>
+        </article>
+        <article id="del">
+          <h2>del</h2>
+          <p>Soy del: borro un nombre, como si nunca hubiera existido. Lo que otra variable guardase, se queda.</p>
+          <pre>a = 5
+b = a
+del a
+print(b)   # 5; a da error</pre>
+          <details>
+            <summary>¿Qué hace del x?</summary>
+            <p><b>Borra la variable x.</b> del quita la etiqueta. Después, para Python, x nunca ha existido.</p>
+          </details>
+        </article>
+        <article id="precedencia">
+          <h2>Precedencia</h2>
+          <p>Soy el orden de las cuentas, como en mates: paréntesis, potencias, por y entre, y al final sumas y restas.</p>
+          <pre>2 + 3 * 4     # 14
+(2 + 3) * 4   # 20</pre>
+          <details>
+            <summary>En 2 + 3 * 4, ¿qué se calcula primero?</summary>
+            <p><b>3 * 4.</b> Como en mates: la multiplicación va antes que la suma.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Madre Pitón. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Full Stack: juego de cartas para aprender a programar</title>
+    <meta name="description" content="Aprende a programar con un juego de cartas para Android: Java, Python, JavaScript, PHP y SQL. 1.152 cartas, 36 jefes y todo en español. Prueba un combate aquí mismo." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <meta name="google-site-verification" content="RMf6wMSimyItAFwrXEpEaZF_VSjeEi0WeI-xbqno3Uw" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Full Stack: juego de cartas para aprender a programar" />
+    <meta property="og:description" content="Cada carta es un concepto y cada acierto, un golpe al jefe. Juega un combate en la página." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Full Stack: cartas y código",
+        "alternateName": "Full Stack",
+        "url": "https://srjohan.github.io/full-stack/",
+        "image": "https://srjohan.github.io/full-stack/img/portada.png",
+        "description": "Juego de cartas para Android con el que se aprende a programar: JavaScript, PHP, Python, Java, SQL y despliegue web.",
+        "inLanguage": "es",
+        "genre": ["Educativo", "Cartas", "Roguelike"],
+        "gamePlatform": "Android",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "playMode": "SinglePlayer",
+        "author": { "@type": "Person", "name": "SrJohan" }
+      }
+    </script>
+    <link rel="icon" type="image/png" href="img/icono.png" />
+    <link rel="apple-touch-icon" href="img/icono.png" />
+    <link rel="preload" href="letra/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header id="inicio">
+      <div class="escena" style="background-image: url(img/escenas/monolito.webp)">
+        <div class="ancho">
+          <div class="titular">
+            <img class="logo" src="img/logo.webp" width="121" height="50" alt="Full Stack" />
+            <h1>Un juego de cartas y jefes para aprender a programar</h1>
+            <p>Cada carta es un concepto. Si aciertas su pregunta, el golpe se lo lleva el jefe.</p>
+            <a class="boton oro" href="#probar">Pruébalo en tu Android</a>
+          </div>
+          <div class="rival">
+            <div class="vida">
+              <b>El Monolito</b>
+              <div class="barra" role="meter" aria-label="Vida de El Monolito" aria-valuemin="0" aria-valuemax="600" aria-valuenow="600"><i></i><span>600</span></div>
+            </div>
+            <div class="cuerpo" id="jefe"></div>
+            <p class="bocadillo" id="voz" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="mesa">
+        <div class="ancho" id="mesa"></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="jugar">
+        <div class="ancho">
+          <div class="intro">
+            <h2>Así se juega</h2>
+            <p>Partida grabada contra El DOMinador, el jefe del tercer mundo.</p>
+          </div>
+          <ol class="ruta">
+            <li>
+              <div class="texto">
+                <b class="nodo">1</b>
+                <h3>Monta tu mano</h3>
+                <p>Elige hasta cinco cartas. Como en el póker, una pareja pega, un trío pega más y un full hace mucho daño.</p>
+              </div>
+              <button class="movil" data-video="elegir" aria-label="Parar el vídeo: elegir cartas"></button>
+            </li>
+            <li>
+              <div class="texto">
+                <b class="nodo">2</b>
+                <h3>Contesta para que cuenten</h3>
+                <p>La primera vez, la carta te lo explica antes de preguntar. Si fallas, te lo vuelve a contar la próxima vez.</p>
+              </div>
+              <button class="movil" data-video="responder" aria-label="Parar el vídeo: contestar preguntas"></button>
+            </li>
+            <li>
+              <div class="texto">
+                <b class="nodo">3</b>
+                <h3>Mira cómo suben los números</h3>
+                <p>Los aciertos suman fichas y los comodines multiplican. Aquí, cinco aciertos seguidos le quitan 9.240 de vida.</p>
+              </div>
+              <button class="movil" data-video="golpe" aria-label="Parar el vídeo: el golpe al jefe"></button>
+            </li>
+          </ol>
+          <svg class="camino" aria-hidden="true"><path /></svg>
+        </div>
+      </section>
+
+      <section id="mundos">
+        <div class="ancho cabeza">
+          <h2>36 mundos, 36 jefes con mal genio</h2>
+          <div class="modulos" id="modulos" role="group" aria-label="Módulos"></div>
+        </div>
+        <div class="escena" id="mundo">
+          <div class="ancho">
+            <div class="cuerpo" id="mundo-jefe"></div>
+            <div class="bocadillo" aria-live="polite">
+              <b id="mundo-quien"></b>
+              <p id="mundo-frase"></p>
+            </div>
+          </div>
+        </div>
+        <div class="ancho pie">
+          <h3 id="mundo-nombre"></h3>
+          <div class="paradas" id="paradas" role="group" aria-label="Mundos del módulo"></div>
+        </div>
+      </section>
+
+      <section id="cartas">
+        <div class="ancho">
+          <div class="intro">
+            <h2>Las cartas hablan</h2>
+            <p>Hay 1.152, con tres preguntas cada una. Toca una de estas y te cuenta lo suyo.</p>
+          </div>
+          <div class="album">
+            <div class="ficha">
+              <div id="grande"></div>
+              <div class="bocadillo" aria-live="polite">
+                <b id="carta-quien"></b>
+                <p id="carta-texto"></p>
+                <pre id="carta-codigo"></pre>
+              </div>
+            </div>
+            <div class="mazo" id="mazo"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modos">
+        <div class="ancho">
+          <h2>Otras maneras de jugar</h2>
+          <ul>
+            <li><img src="img/iconos/portal.webp" alt="" width="96" height="96" /><h3>La Expedición</h3><p>Tres módulos, tres vidas y un mapa distinto cada vez. Tú eliges el camino.</p></li>
+            <li><img src="img/iconos/bucle.webp" alt="" width="96" height="96" /><h3>El Bucle</h3><p>Una partida desde cero. Si pierdes, se acaba.</p></li>
+            <li><img src="img/iconos/corona.webp" alt="" width="96" height="96" /><h3>Carrera</h3><p>Todos los temas de un módulo, uno detrás de otro, contra el Bug y dos jefes.</p></li>
+            <li><img src="img/iconos/mapa.webp" alt="" width="96" height="96" /><h3>Examen cruzado</h3><p>Preguntas mezcladas de todos los módulos. Tú decides cuándo arriesgar.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="probar">
+        <div class="ancho">
+          <div class="intro">
+            <h2>Juega ya la versión de prueba</h2>
+            <p>El juego está en pruebas en Google Play y cualquiera puede entrar. Es gratis, sin anuncios y solo para Android. Haz los tres pasos con la misma cuenta de Google.</p>
+          </div>
+          <ol class="pasos">
+            <li><b class="nodo">1</b><a class="boton" href="https://groups.google.com/g/constfull-stack">Únete al grupo de testers</a></li>
+            <li><b class="nodo">2</b><a class="boton" href="https://play.google.com/apps/testing/app.fullstack.estudio">Acepta la prueba</a></li>
+            <li><b class="nodo">3</b><span>Instálalo desde el enlace a Google Play que sale en esa misma página.</span></li>
+          </ol>
+          <p>Si te quedas al menos 14 días apuntado, ayudas a que el juego pueda salir para todo el mundo.</p>
+        </div>
+      </section>
+
+      <section id="aprende">
+        <div class="ancho">
+          <div class="intro">
+            <h2>Empieza a aprender sin instalar nada</h2>
+            <p>Las cartas del primer tema, explicadas con ejemplos y una pregunta para comprobar si te has enterado.</p>
+          </div>
+          <ul class="temas"><!--TEMAS--><li><a href="java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li><!--/TEMAS--></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="escena" style="background-image: url(img/escenas/bosque.webp)">
+        <div class="ancho">
+          <h2>Guárdanos sitio junto al fuego</h2>
+          <p>Full Stack se juega sin conexión y sin crear cuenta. <a href="#probar">Entra en la prueba</a> y cuéntame qué te parece.</p>
+          <div class="hoguera" id="hoguera"></div>
+        </div>
+      </div>
+      <div class="ancho ultimo">
+        <span>Full Stack, un juego de SrJohan</span>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+        <button id="quieto" aria-pressed="false">Parar animaciones</button>
+      </div>
+    </footer>
+
+    <script src="datos.js"></script>
+    <script src="pagina.js"></script>
+  </body>
+</html>

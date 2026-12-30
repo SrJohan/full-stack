@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sistemas informáticos: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="Sistemas informáticos: 32 conceptos explicados en español, con ejemplos y preguntas. CPU, memoria, discos, binario y las piezas del ordenador." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/sistemas-informaticos/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="Sistemas informáticos: 32 conceptos explicados" />
+    <meta property="og:description" content="Sistemas informáticos: 32 conceptos explicados en español, con ejemplos y preguntas. CPU, memoria, discos, binario y las piezas del ordenador." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/sistemas-informaticos/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"Sistemas informáticos","item":"https://srjohan.github.io/full-stack/sistemas-informaticos/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/herrero.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>Sistemas informáticos</h1>
+          <p>CPU, memoria, discos, binario y las piezas del ordenador. Son las 32 cartas de «El taller de Maese Soldador», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#hardware">Hardware</a></li><li><a href="#software">Software</a></li><li><a href="#cpu">CPU</a></li><li><a href="#control">Control</a></li><li><a href="#alu">ALU</a></li><li><a href="#nucleos">Núcleos</a></li><li><a href="#reloj">Reloj</a></li><li><a href="#refrigeracion">Refrigeración</a></li><li><a href="#ram">RAM</a></li><li><a href="#disco">Disco</a></li><li><a href="#ssd-y-hdd">SSD y HDD</a></li><li><a href="#cache">Caché</a></li><li><a href="#memoria-volatil">Memoria volátil</a></li><li><a href="#bios-y-uefi">BIOS y UEFI</a></li><li><a href="#arranque">Arranque</a></li><li><a href="#memoria-virtual">Memoria virtual</a></li><li><a href="#placa-base">Placa base</a></li><li><a href="#fuente-de-poder">Fuente de poder</a></li><li><a href="#tarjeta-grafica">Tarjeta gráfica</a></li><li><a href="#entrada">Entrada</a></li><li><a href="#salida">Salida</a></li><li><a href="#puertos">Puertos</a></li><li><a href="#controlador">Controlador</a></li><li><a href="#bus">Bus</a></li><li><a href="#bit">Bit</a></li><li><a href="#byte">Byte</a></li><li><a href="#binario">Binario</a></li><li><a href="#kb-mb-y-gb">KB, MB y GB</a></li><li><a href="#hexadecimal">Hexadecimal</a></li><li><a href="#ascii">ASCII</a></li><li><a href="#unicode">Unicode</a></li><li><a href="#pixel">Píxel</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="hardware">
+          <h2>Hardware</h2>
+          <p>Soy el hardware: todo lo que puedes tocar. Placa, ratón, pantalla. Si al tirarme al suelo suena, soy yo.</p>
+          <details>
+            <summary>¿Cuál de estos es hardware?</summary>
+            <p><b>El teclado.</b> El teclado se toca. Los otros dos son programas.</p>
+          </details>
+        </article>
+        <article id="software">
+          <h2>Software</h2>
+          <p>Soy el software: los programas. No se me puede tocar, pero sin mí el ordenador es un pisapapeles muy caro.</p>
+          <details>
+            <summary>Un ordenador sin ningún programa, ¿qué hace?</summary>
+            <p><b>Nada útil.</b> El hardware necesita instrucciones. Sin software no sabe qué hacer.</p>
+          </details>
+        </article>
+        <article id="cpu">
+          <h2>CPU</h2>
+          <p>Soy la CPU, el procesador. Ejecuto las instrucciones de los programas, una detrás de otra y a una velocidad obscena.</p>
+          <details>
+            <summary>¿Qué pieza ejecuta las instrucciones de los programas?</summary>
+            <p><b>La CPU.</b> El procesador es quien hace el trabajo; el disco solo guarda.</p>
+          </details>
+        </article>
+        <article id="control">
+          <h2>Control</h2>
+          <p>Soy la unidad de control, la jefa dentro de la CPU. No calculo: digo quién hace qué y en qué momento.</p>
+          <details>
+            <summary>¿Qué parte de la CPU dirige a las demás?</summary>
+            <p><b>La unidad de control.</b> Reparte el trabajo y marca el paso. Calcular lo hace otra.</p>
+          </details>
+        </article>
+        <article id="alu">
+          <h2>ALU</h2>
+          <p>Soy la ALU, la calculadora de la CPU. Hago las sumas y las comparaciones. Nada de mandar, a mí que me den números.</p>
+          <details>
+            <summary>¿Qué parte de la CPU compara si 5 es mayor que 3?</summary>
+            <p><b>La ALU.</b> La unidad aritmético-lógica hace cuentas y comparaciones.</p>
+          </details>
+        </article>
+        <article id="nucleos">
+          <h2>Núcleos</h2>
+          <p>Somos los núcleos: varias unidades de proceso en una CPU. Cuatro cocineros en la misma cocina.</p>
+          <details>
+            <summary>¿Qué ventaja da tener 8 núcleos?</summary>
+            <p><b>Hacer varias cosas a la vez.</b> Cada núcleo puede llevar su tarea en paralelo.</p>
+          </details>
+        </article>
+        <article id="reloj">
+          <h2>Reloj</h2>
+          <p>Soy la velocidad de reloj, en GHz. 3 GHz son tres mil millones de tictacs por segundo. Ni tu despertador.</p>
+          <details>
+            <summary>¿En qué se mide la velocidad de reloj de una CPU?</summary>
+            <p><b>En gigahercios.</b> GHz mide ciclos por segundo; GB mide capacidad.</p>
+          </details>
+        </article>
+        <article id="refrigeracion">
+          <h2>Refrigeración</h2>
+          <p>Soy la refrigeración: disipador y ventilador. Sin mí la CPU se achicharra y, para salvarse, baja la velocidad.</p>
+          <details>
+            <summary>El portátil está ardiendo y va a pedales. ¿Qué ocurre?</summary>
+            <p><b>La CPU frena para no quemarse.</b> Al calentarse demasiado, el procesador reduce su velocidad.</p>
+          </details>
+        </article>
+        <article id="ram">
+          <h2>RAM</h2>
+          <p>Soy la RAM, la mesa de trabajo: rápida y aquí está lo que usas ahora. Apagas el ordenador y se me olvida todo.</p>
+          <details>
+            <summary>Escribes sin guardar y se va la luz. ¿Por qué lo pierdes?</summary>
+            <p><b>Estaba en la RAM.</b> La RAM se vacía sin corriente. Guardar lo pasa al disco.</p>
+          </details>
+        </article>
+        <article id="disco">
+          <h2>Disco</h2>
+          <p>Soy el disco, el almacén: guardo tus archivos aunque apagues. Más lento que la RAM, pero no olvido.</p>
+          <details>
+            <summary>¿Dónde quedan tus fotos cuando apagas el ordenador?</summary>
+            <p><b>En el disco.</b> El disco conserva los datos sin electricidad.</p>
+          </details>
+        </article>
+        <article id="ssd-y-hdd">
+          <h2>SSD y HDD</h2>
+          <p>Soy el SSD: sin piezas que giren, rápido y callado. Mi abuelo HDD usa platos que dan vueltas y hace ruido.</p>
+          <details>
+            <summary>Cambias un disco HDD por un SSD. ¿Qué notas?</summary>
+            <p><b>Arranca mucho antes.</b> El SSD lee y escribe bastante más rápido que un disco mecánico.</p>
+          </details>
+        </article>
+        <article id="cache">
+          <h2>Caché</h2>
+          <p>Soy la caché: una memoria pequeñísima y veloz pegada a la CPU. Guardo lo que se repite para no ir a la RAM.</p>
+          <details>
+            <summary>¿Para qué sirve la caché de la CPU?</summary>
+            <p><b>Tener a mano lo que se repite.</b> Ahorra viajes a la RAM, que es más lenta.</p>
+          </details>
+        </article>
+        <article id="memoria-volatil">
+          <h2>Memoria volátil</h2>
+          <p>Soy volátil: sin corriente, me borro. Así es la RAM. El disco es no volátil: aguanta apagado como un campeón.</p>
+          <details>
+            <summary>¿Qué significa que una memoria sea volátil?</summary>
+            <p><b>Se borra sin electricidad.</b> Necesita corriente para conservar lo que tiene.</p>
+          </details>
+        </article>
+        <article id="bios-y-uefi">
+          <h2>BIOS y UEFI</h2>
+          <p>Soy la UEFI, heredera de la BIOS: vivo en un chip de la placa. Despierto el hardware y busco el sistema.</p>
+          <details>
+            <summary>Pulsas el botón de encendido. ¿Quién despierta primero?</summary>
+            <p><b>La UEFI de la placa.</b> Comprueba las piezas y luego pasa el relevo al sistema.</p>
+          </details>
+        </article>
+        <article id="arranque">
+          <h2>Arranque</h2>
+          <p>Soy el arranque: luz, comprobación de piezas, buscar el sistema y cargarlo en RAM. Y tú mirando la bolita.</p>
+          <details>
+            <summary>El PC pita y no enseña nada. ¿En qué fase falla?</summary>
+            <p><b>En la revisión del hardware.</b> Los pitidos avisan de que una pieza no supera la comprobación inicial.</p>
+          </details>
+        </article>
+        <article id="memoria-virtual">
+          <h2>Memoria virtual</h2>
+          <p>Soy la memoria virtual: cuando la RAM se llena, guardo parte en el disco. Funciona, pero con la calma.</p>
+          <details>
+            <summary>La RAM está llena y el PC usa el disco como apoyo. ¿Qué es?</summary>
+            <p><b>Memoria virtual.</b> Mueve a disco lo que menos se usa para hacer sitio.</p>
+          </details>
+        </article>
+        <article id="placa-base">
+          <h2>Placa base</h2>
+          <p>Soy la placa base: todo se enchufa en mí. CPU, RAM y discos se hablan por mis caminitos de cobre.</p>
+          <details>
+            <summary>¿Qué pieza conecta todas las demás?</summary>
+            <p><b>La placa base.</b> Sobre ella van la CPU, la memoria y los conectores.</p>
+          </details>
+        </article>
+        <article id="fuente-de-poder">
+          <h2>Fuente de poder</h2>
+          <p>Soy la fuente de alimentación: cojo la corriente de la pared y la convierto en la que las piezas aguantan.</p>
+          <details>
+            <summary>¿Qué hace la fuente de alimentación?</summary>
+            <p><b>Adapta la corriente del enchufe.</b> Convierte la alterna de la pared en continua de bajo voltaje.</p>
+          </details>
+        </article>
+        <article id="tarjeta-grafica">
+          <h2>Tarjeta gráfica</h2>
+          <p>Soy la GPU: miles de obreritos haciendo cuentas a la vez para pintar la pantalla. Los juegos me adoran.</p>
+          <details>
+            <summary>¿Qué pieza se encarga sobre todo de los gráficos?</summary>
+            <p><b>La GPU.</b> La tarjeta gráfica calcula la imagen que ves.</p>
+          </details>
+        </article>
+        <article id="entrada">
+          <h2>Entrada</h2>
+          <p>Soy un periférico de entrada: te llevo del mundo al ordenador. Teclado, ratón, micrófono, escáner.</p>
+          <details>
+            <summary>¿Cuál es un periférico de entrada?</summary>
+            <p><b>El micrófono.</b> Mete información en el ordenador. Los otros la sacan.</p>
+          </details>
+        </article>
+        <article id="salida">
+          <h2>Salida</h2>
+          <p>Soy un periférico de salida: el ordenador me usa para contarte cosas. Monitor, altavoces, impresora.</p>
+          <details>
+            <summary>El ordenador te enseña un resultado en pantalla. ¿Qué es el monitor?</summary>
+            <p><b>Salida.</b> La información sale del ordenador hacia ti.</p>
+          </details>
+        </article>
+        <article id="puertos">
+          <h2>Puertos</h2>
+          <p>Somos los puertos: los enchufes del ordenador. USB para casi todo, HDMI para imagen y sonido, RJ45 para red.</p>
+          <details>
+            <summary>Quieres conectar el PC a la tele con un cable. ¿Cuál usas?</summary>
+            <p><b>HDMI.</b> HDMI lleva vídeo y audio juntos, así que basta con un cable.</p>
+          </details>
+        </article>
+        <article id="controlador">
+          <h2>Controlador</h2>
+          <p>Soy el controlador o driver: traduzco entre el sistema y un aparato. Sin mí, la impresora es un mueble.</p>
+          <details>
+            <summary>Enchufas una impresora rara y el sistema no sabe usarla. ¿Qué falta?</summary>
+            <p><b>Su controlador.</b> El driver le enseña al sistema a hablar con ese aparato.</p>
+          </details>
+        </article>
+        <article id="bus">
+          <h2>Bus</h2>
+          <p>Soy el bus: el camino por el que viajan los datos entre las piezas. Cuanto más ancho y rápido, menos atasco.</p>
+          <details>
+            <summary>¿Qué es un bus en un ordenador?</summary>
+            <p><b>Un camino para los datos.</b> Conecta las piezas para que se pasen información.</p>
+          </details>
+        </article>
+        <article id="bit">
+          <h2>Bit</h2>
+          <p>Soy un bit: 0 o 1. Encendido o apagado. No sé decir nada más, pero con muchos de los míos sale todo.</p>
+          <details>
+            <summary>¿Qué valores puede tener un bit?</summary>
+            <p><b>0 o 1.</b> El bit es binario: solo tiene dos estados, apagado o encendido.</p>
+          </details>
+        </article>
+        <article id="byte">
+          <h2>Byte</h2>
+          <p>Soy un byte: ocho bits en fila. Con eso cuento 256 cosas distintas, de 0 a 255. Para una letra inglesa me sobra.</p>
+          <details>
+            <summary>¿Cuántos bits tiene un byte?</summary>
+            <p><b>8.</b> Un byte son ocho bits en fila, ni uno más ni uno menos.</p>
+          </details>
+        </article>
+        <article id="binario">
+          <h2>Binario</h2>
+          <p>Soy binario: cada posición vale el doble que la de su derecha: 8, 4, 2, 1. Sumas las que tienen un 1.</p>
+          <pre>8 4 2 1
+0 1 0 1  = 4 + 1 = 5</pre>
+          <details>
+            <summary>¿Cuánto vale 101 en binario?</summary>
+            <p><b>5.</b> Hay un 4, ningún 2 y un 1: 4 más 1 son 5.</p>
+          </details>
+        </article>
+        <article id="kb-mb-y-gb">
+          <h2>KB, MB y GB</h2>
+          <p>Somos las unidades: 1 KB son 1000 bytes, 1 MB mil KB y 1 GB mil MB. El sistema a veces cuenta de 1024 en 1024.</p>
+          <details>
+            <summary>¿Cuántos MB son 2 GB, contando de mil en mil?</summary>
+            <p><b>2000.</b> Contando de mil en mil, cada GB son 1000 MB y dos son 2000.</p>
+          </details>
+        </article>
+        <article id="hexadecimal">
+          <h2>Hexadecimal</h2>
+          <p>Soy hexadecimal: cuento en base 16 con 0 a 9 y luego A a F. A es 10 y F es 15. Abrevio binario que da gusto.</p>
+          <details>
+            <summary>¿Cuánto vale F en hexadecimal?</summary>
+            <p><b>15.</b> La A vale 10 y las letras siguen en orden hasta la F, que vale 15.</p>
+          </details>
+        </article>
+        <article id="ascii">
+          <h2>ASCII</h2>
+          <p>Soy ASCII: una tabla que da un número a cada letra inglesa. La A mayúscula es el 65. La eñe no estaba invitada.</p>
+          <details>
+            <summary>¿Qué hace la tabla ASCII?</summary>
+            <p><b>Asigna un número a cada carácter.</b> El ordenador solo guarda números; la tabla dice qué letra es cada uno.</p>
+          </details>
+        </article>
+        <article id="unicode">
+          <h2>Unicode</h2>
+          <p>Soy Unicode: un número para cada carácter del mundo, emojis incluidos. UTF-8 es mi forma de guardarlo.</p>
+          <details>
+            <summary>¿Qué permite Unicode que ASCII no?</summary>
+            <p><b>Escribir ñ, chino y emojis.</b> Cubre los sistemas de escritura de todo el mundo.</p>
+          </details>
+        </article>
+        <article id="pixel">
+          <h2>Píxel</h2>
+          <p>Soy un píxel, un puntito de color. Una pantalla de 1920 × 1080 junta más de dos millones de los míos.</p>
+          <details>
+            <summary>¿Qué es un píxel?</summary>
+            <p><b>Un punto de la imagen.</b> La imagen se compone de miles o millones de puntos.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Maese Soldador. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../html-y-xml-desde-cero/"><b>HTML y XML desde cero</b><span>Etiquetas, atributos y la estructura de una página</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>

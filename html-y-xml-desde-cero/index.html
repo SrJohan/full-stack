@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>HTML y XML desde cero: 32 conceptos explicados | Full Stack</title>
+    <meta name="description" content="HTML y XML desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Etiquetas, atributos y la estructura de una página." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1030" />
+    <link rel="canonical" href="https://srjohan.github.io/full-stack/html-y-xml-desde-cero/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Full Stack" />
+    <meta property="og:title" content="HTML y XML desde cero: 32 conceptos explicados" />
+    <meta property="og:description" content="HTML y XML desde cero: 32 conceptos explicados en español, con ejemplos y preguntas. Etiquetas, atributos y la estructura de una página." />
+    <meta property="og:url" content="https://srjohan.github.io/full-stack/html-y-xml-desde-cero/" />
+    <meta property="og:image" content="https://srjohan.github.io/full-stack/img/portada.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Full Stack","item":"https://srjohan.github.io/full-stack/"},{"@type":"ListItem","position":2,"name":"HTML y XML desde cero","item":"https://srjohan.github.io/full-stack/html-y-xml-desde-cero/"}]}</script>
+    <link rel="icon" type="image/png" href="../img/icono.png" />
+    <link rel="stylesheet" href="../estilo.css" />
+    <link rel="stylesheet" href="../temas.css" />
+  </head>
+  <body class="tema">
+    <header>
+      <div class="escena" style="background-image: url(../img/escenas/escribajefe.webp)">
+        <div class="ancho">
+          <a href="../"><img class="logo" src="../img/logo.webp" width="121" height="50" alt="Full Stack" /></a>
+          <h1>HTML y XML desde cero</h1>
+          <p>Etiquetas, atributos y la estructura de una página. Son las 32 cartas de «La imprenta de Don Cajista», el primer tema del módulo en el juego.</p>
+        </div>
+      </div>
+    </header>
+    <main class="ancho">
+      <nav aria-label="Conceptos">
+        <h2>Conceptos</h2>
+        <ul><li><a href="#marcas">Marcas</a></li><li><a href="#etiqueta">Etiqueta</a></li><li><a href="#cierre">Cierre</a></li><li><a href="#elemento">Elemento</a></li><li><a href="#atributo">Atributo</a></li><li><a href="#anidar">Anidar</a></li><li><a href="#no-programa">No programa</a></li><li><a href="#estandares-web">Estándares web</a></li><li><a href="#doctype">DOCTYPE</a></li><li><a href="#etiqueta-html">Etiqueta html</a></li><li><a href="#head">head</a></li><li><a href="#body">body</a></li><li><a href="#title">title</a></li><li><a href="#meta-charset">meta charset</a></li><li><a href="#comentario">Comentario</a></li><li><a href="#sangrado">Sangrado</a></li><li><a href="#titulares-h1-a-h6">Titulares h1 a h6</a></li><li><a href="#parrafo-y-salto">Párrafo y salto</a></li><li><a href="#strong-y-em">strong y em</a></li><li><a href="#listas-ul-y-ol">Listas ul y ol</a></li><li><a href="#enlace">Enlace</a></li><li><a href="#imagen">Imagen</a></li><li><a href="#rutas">Rutas</a></li><li><a href="#semantica">Semántica</a></li><li><a href="#xml">XML</a></li><li><a href="#elemento-raiz">Elemento raíz</a></li><li><a href="#bien-formado">Bien formado</a></li><li><a href="#mayusculas">Mayúsculas</a></li><li><a href="#elemento-vacio">Elemento vacío</a></li><li><a href="#atributos-en-xml">Atributos en XML</a></li><li><a href="#entidades">Entidades</a></li><li><a href="#xml-o-json">XML o JSON</a></li></ul>
+      </nav>
+      <div class="lista">
+        <article id="marcas">
+          <h2>Marcas</h2>
+          <p>Soy un lenguaje de marcas: pongo etiquetas a un texto para decir qué es cada trozo. No calculo ni decido: señalo.</p>
+          <details>
+            <summary>¿Para qué sirve un lenguaje de marcas?</summary>
+            <p><b>Para señalar qué es cada parte.</b> Las marcas describen el contenido: esto es un título, esto un párrafo.</p>
+          </details>
+        </article>
+        <article id="etiqueta">
+          <h2>Etiqueta</h2>
+          <p>Soy una etiqueta: una palabra entre los signos &lt; y &gt;. &lt;p&gt; anuncia que ahí empieza un párrafo.</p>
+          <pre>&lt;p&gt;Un párrafo&lt;/p&gt;</pre>
+          <details>
+            <summary>¿Entre qué signos va una etiqueta?</summary>
+            <p><b>&lt; y &gt;.</b> Los ángulos abren y cierran cada etiqueta.</p>
+          </details>
+        </article>
+        <article id="cierre">
+          <h2>Cierre</h2>
+          <p>Soy la etiqueta de cierre: igual que la de abrir pero con una barra. &lt;p&gt; abre y &lt;/p&gt; cierra.</p>
+          <pre>&lt;p&gt;Abro, escribo, cierro&lt;/p&gt;</pre>
+          <details>
+            <summary>¿Cómo se cierra un &lt;p&gt;?</summary>
+            <p><b>&lt;/p&gt;.</b> La barra inclinada va justo después del primer ángulo.</p>
+          </details>
+        </article>
+        <article id="elemento">
+          <h2>Elemento</h2>
+          <p>Soy un elemento: la etiqueta de apertura, lo de dentro y el cierre. El paquete entero, con lazo.</p>
+          <details>
+            <summary>En &lt;h1&gt;Menú&lt;/h1&gt;, ¿qué es todo junto?</summary>
+            <p><b>Un elemento.</b> Apertura, contenido y cierre forman un elemento.</p>
+          </details>
+        </article>
+        <article id="atributo">
+          <h2>Atributo</h2>
+          <p>Soy un atributo: un dato extra dentro de la etiqueta de apertura, así: nombre=&quot;valor&quot;.</p>
+          <pre>&lt;html lang=&quot;es&quot;&gt;
+     ^ nombre y valor</pre>
+          <details>
+            <summary>En &lt;a href=&quot;menu.html&quot;&gt;, ¿qué es href?</summary>
+            <p><b>Un atributo.</b> Va dentro de la etiqueta y añade información.</p>
+          </details>
+        </article>
+        <article id="anidar">
+          <h2>Anidar</h2>
+          <p>Soy anidar: meter un elemento dentro de otro. La regla: el último que abres es el primero que cierras.</p>
+          <pre>&lt;p&gt;&lt;em&gt;dentro&lt;/em&gt;&lt;/p&gt;</pre>
+          <details>
+            <summary>¿Cuál está bien anidado?</summary>
+            <p><b>&lt;p&gt;&lt;em&gt;sí&lt;/em&gt;&lt;/p&gt;.</b> em se abrió el último, así que se cierra el primero.</p>
+          </details>
+        </article>
+        <article id="no-programa">
+          <h2>No programa</h2>
+          <p>Aclaro: HTML no programa. No tiene ifs ni bucles. Describe la página; para decidir cosas está JavaScript.</p>
+          <details>
+            <summary>¿HTML es un lenguaje de programación?</summary>
+            <p><b>No, es de marcas.</b> No calcula ni toma decisiones: estructura contenido.</p>
+          </details>
+        </article>
+        <article id="estandares-web">
+          <h2>Estándares web</h2>
+          <p>Soy el estándar: las reglas comunes para que la web se vea en todas partes. Los cuidan el W3C y el WHATWG.</p>
+          <details>
+            <summary>¿Para qué sirven los estándares web?</summary>
+            <p><b>Para que funcione en todos.</b> Si todos siguen las mismas reglas, cualquier navegador entiende la página.</p>
+          </details>
+        </article>
+        <article id="doctype">
+          <h2>DOCTYPE</h2>
+          <p>Soy &lt;!DOCTYPE html&gt;, la primera línea. Aviso al navegador de que esto es HTML moderno, sin manías antiguas.</p>
+          <pre>&lt;!DOCTYPE html&gt;</pre>
+          <details>
+            <summary>¿Cuál es la primera línea de una página HTML5?</summary>
+            <p><b>&lt;!DOCTYPE html&gt;.</b> El DOCTYPE va antes que todo lo demás, en la primera línea.</p>
+          </details>
+        </article>
+        <article id="etiqueta-html">
+          <h2>Etiqueta html</h2>
+          <p>Soy &lt;html&gt;, la raíz: todo el documento va dentro de mí. Con lang digo el idioma.</p>
+          <pre>&lt;html lang=&quot;es&quot;&gt;
+  &lt;head&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</pre>
+          <details>
+            <summary>¿Qué elemento envuelve toda la página?</summary>
+            <p><b>&lt;html&gt;.</b> &lt;html&gt; es el elemento raíz: envuelve todo el documento.</p>
+          </details>
+        </article>
+        <article id="head">
+          <h2>head</h2>
+          <p>Soy &lt;head&gt;, la trastienda: título, codificación y enlaces al estilo. Lo mío no se pinta en la página.</p>
+          <details>
+            <summary>¿Qué va en el head?</summary>
+            <p><b>Datos sobre la página.</b> Información para el navegador, no contenido a la vista.</p>
+          </details>
+        </article>
+        <article id="body">
+          <h2>body</h2>
+          <p>Soy &lt;body&gt;, el escaparate: todo lo que el visitante ve va dentro de mí. Textos, fotos, botones.</p>
+          <details>
+            <summary>¿Dónde va un párrafo que debe verse?</summary>
+            <p><b>En el body.</b> El contenido visible de la página vive en el cuerpo, el body.</p>
+          </details>
+        </article>
+        <article id="title">
+          <h2>title</h2>
+          <p>Soy &lt;title&gt;: el nombre que sale en la pestaña del navegador. No confundir con el titular h1.</p>
+          <pre>&lt;title&gt;Bar Bit&lt;/title&gt;</pre>
+          <details>
+            <summary>¿Dónde se ve el texto de &lt;title&gt;?</summary>
+            <p><b>En la pestaña.</b> Es el nombre de la pestaña y del marcador.</p>
+          </details>
+        </article>
+        <article id="meta-charset">
+          <h2>meta charset</h2>
+          <p>Soy &lt;meta charset=&quot;utf-8&quot;&gt;: digo cómo leer las letras. Sin mí, la eñe puede salir como jeroglífico.</p>
+          <pre>&lt;meta charset=&quot;utf-8&quot;&gt;</pre>
+          <details>
+            <summary>Tu página muestra «EspaÃ±a». ¿Qué revisas?</summary>
+            <p><b>El meta charset.</b> La codificación declarada debe coincidir con la del archivo.</p>
+          </details>
+        </article>
+        <article id="comentario">
+          <h2>Comentario</h2>
+          <p>Soy un comentario: nota para humanos que el navegador no pinta. Empiezo con &lt;!-- y acabo con --&gt;.</p>
+          <pre>&lt;!-- arreglar el menú --&gt;</pre>
+          <details>
+            <summary>¿Cómo se escribe un comentario en HTML?</summary>
+            <p><b>&lt;!-- así --&gt;.</b> La codificación declarada debe coincidir con la del archivo guardado.</p>
+          </details>
+        </article>
+        <article id="sangrado">
+          <h2>Sangrado</h2>
+          <p>Soy la sangría: espacios para que se vea qué va dentro de qué. Al navegador le da igual; a ti, no.</p>
+          <details>
+            <summary>¿Para qué se sangra el código HTML?</summary>
+            <p><b>Para leer la estructura.</b> Muestra de un vistazo lo que está anidado.</p>
+          </details>
+        </article>
+        <article id="titulares-h1-a-h6">
+          <h2>Titulares h1 a h6</h2>
+          <p>Somos los titulares: h1 es el más importante y h6 el último mono. Se usan en orden, como capítulos.</p>
+          <details>
+            <summary>¿Cuál es el titular principal?</summary>
+            <p><b>&lt;h1&gt;.</b> h1 es el de mayor nivel dentro de la página.</p>
+          </details>
+        </article>
+        <article id="parrafo-y-salto">
+          <h2>Párrafo y salto</h2>
+          <p>Somos p y br: &lt;p&gt; es un párrafo entero; &lt;br&gt; es solo un salto de línea, sin cierre.</p>
+          <details>
+            <summary>¿Qué etiqueta marca un párrafo?</summary>
+            <p><b>&lt;p&gt;.</b> h1 es el titular de mayor nivel dentro de la página.</p>
+          </details>
+        </article>
+        <article id="strong-y-em">
+          <h2>strong y em</h2>
+          <p>Somos strong y em: strong dice «esto es importante» y em, «esto va con énfasis». Normalmente negrita y cursiva.</p>
+          <details>
+            <summary>¿Qué marca &lt;strong&gt;?</summary>
+            <p><b>Algo importante.</b> Indica importancia; el navegador suele ponerlo en negrita.</p>
+          </details>
+        </article>
+        <article id="listas-ul-y-ol">
+          <h2>Listas ul y ol</h2>
+          <p>Somos las listas: &lt;ul&gt; con puntitos, &lt;ol&gt; con números. Cada cosa, en su &lt;li&gt;.</p>
+          <pre>&lt;ul&gt;
+  &lt;li&gt;Café&lt;/li&gt;
+  &lt;li&gt;Té&lt;/li&gt;
+&lt;/ul&gt;</pre>
+          <details>
+            <summary>Vas a escribir los pasos de una receta. ¿Qué lista?</summary>
+            <p><b>&lt;ol&gt;.</b> strong indica importancia; el navegador suele pintarlo en negrita.</p>
+          </details>
+        </article>
+        <article id="enlace">
+          <h2>Enlace</h2>
+          <p>Soy &lt;a&gt;, el enlace: en href digo adónde voy y dentro pongo lo que se pulsa.</p>
+          <pre>&lt;a href=&quot;menu.html&quot;&gt;Menú&lt;/a&gt;</pre>
+          <details>
+            <summary>¿Qué atributo dice adónde lleva un enlace?</summary>
+            <p><b>href.</b> Los pasos tienen un orden, así que piden una lista numerada.</p>
+          </details>
+        </article>
+        <article id="imagen">
+          <h2>Imagen</h2>
+          <p>Soy &lt;img&gt;: pongo una imagen. src dice qué archivo y alt la describe por si no se ve. No llevo cierre.</p>
+          <pre>&lt;img src=&quot;taza.png&quot;
+     alt=&quot;Taza de café&quot;&gt;</pre>
+          <details>
+            <summary>¿Qué atributo indica el archivo de la imagen?</summary>
+            <p><b>src.</b> src es la fuente: de dónde sale la imagen.</p>
+          </details>
+        </article>
+        <article id="rutas">
+          <h2>Rutas</h2>
+          <p>Soy la ruta: cómo llegar al archivo. Relativa, desde donde estás: img/foto.png. Absoluta: con https://</p>
+          <pre>img/foto.png      (relativa)
+../foto.png       (subir una)</pre>
+          <details>
+            <summary>¿Cuál es una ruta absoluta?</summary>
+            <p><b>https://ejemplo.com/a.png.</b> Lleva la dirección completa, con protocolo y dominio.</p>
+          </details>
+        </article>
+        <article id="semantica">
+          <h2>Semántica</h2>
+          <p>Soy la semántica: elegir la etiqueta por lo que es, no por cómo se ve. Un lector de pantalla te lo agradece.</p>
+          <details>
+            <summary>¿Cómo marcas un titular?</summary>
+            <p><b>Con h1, h2....</b> El titular dice qué es; así se puede navegar por él.</p>
+          </details>
+        </article>
+        <article id="xml">
+          <h2>XML</h2>
+          <p>Soy XML: etiquetas que te inventas para guardar e intercambiar datos. &lt;cafe&gt; me vale. HTML pinta; yo describo.</p>
+          <pre>&lt;cafe&gt;
+  &lt;precio&gt;1.50&lt;/precio&gt;
+&lt;/cafe&gt;</pre>
+          <details>
+            <summary>¿Para qué se usa sobre todo XML?</summary>
+            <p><b>Guardar e intercambiar datos.</b> Describe datos de forma que personas y programas los entiendan.</p>
+          </details>
+        </article>
+        <article id="elemento-raiz">
+          <h2>Elemento raíz</h2>
+          <p>Soy la raíz: en XML hay UN solo elemento que envuelve a todos los demás. Dos raíces, documento roto.</p>
+          <pre>&lt;menu&gt;
+  &lt;cafe/&gt;
+  &lt;cafe/&gt;
+&lt;/menu&gt;</pre>
+          <details>
+            <summary>¿Cuántos elementos raíz admite un XML?</summary>
+            <p><b>Uno.</b> En HTML, un titular se marca como titular: así se navega por él.</p>
+          </details>
+        </article>
+        <article id="bien-formado">
+          <h2>Bien formado</h2>
+          <p>Un XML bien formado cumple las reglas: una raíz, todo cerrado y sin cruces. Si fallo, el programa no me lee.</p>
+          <details>
+            <summary>A un XML le falta un cierre. ¿Qué hace el lector de XML?</summary>
+            <p><b>Da error.</b> XML es estricto: sin buena forma no se procesa.</p>
+          </details>
+        </article>
+        <article id="mayusculas">
+          <h2>Mayúsculas</h2>
+          <p>Aviso: en XML, &lt;Cafe&gt; y &lt;cafe&gt; son dos etiquetas distintas. Abrir de una forma y cerrar de otra es error.</p>
+          <details>
+            <summary>¿Es válido &lt;Cafe&gt;&lt;/cafe&gt; en XML?</summary>
+            <p><b>No, no coinciden.</b> En XML todo cuelga de un único elemento, que es la raíz.</p>
+          </details>
+        </article>
+        <article id="elemento-vacio">
+          <h2>Elemento vacío</h2>
+          <p>Soy un elemento sin contenido. Puedo escribirme corto: &lt;foto/&gt;, que es lo mismo que &lt;foto&gt;&lt;/foto&gt;.</p>
+          <pre>&lt;azucar/&gt;</pre>
+          <details>
+            <summary>¿Qué equivale a &lt;leche&gt;&lt;/leche&gt;?</summary>
+            <p><b>&lt;leche/&gt;.</b> La barra final abre y cierra de una vez.</p>
+          </details>
+        </article>
+        <article id="atributos-en-xml">
+          <h2>Atributos en XML</h2>
+          <p>En XML los valores de los atributos van SIEMPRE entre comillas. id=&quot;3&quot; sí; id=3 no, aunque sea un número.</p>
+          <details>
+            <summary>¿Cuál está bien en XML?</summary>
+            <p><b>&lt;cafe id=&quot;3&quot;/&gt;.</b> El valor necesita comillas y no puede faltar.</p>
+          </details>
+        </article>
+        <article id="entidades">
+          <h2>Entidades</h2>
+          <p>Soy una entidad: el disfraz de un signo reservado. Para escribir &lt; en un texto, pon &amp;lt; y para &amp;, &amp;amp;</p>
+          <details>
+            <summary>Quieres escribir el signo &lt; dentro de un texto XML. ¿Qué pones?</summary>
+            <p><b>&amp;lt;.</b> Si pones &lt; a secas, parece el comienzo de una etiqueta.</p>
+          </details>
+        </article>
+        <article id="xml-o-json">
+          <h2>XML o JSON</h2>
+          <p>Me comparan con JSON: él usa llaves y es más corto; yo uso etiquetas y sé validar mi forma al detalle.</p>
+          <pre>XML:  &lt;id&gt;7&lt;/id&gt;
+JSON: {&quot;id&quot;: 7}</pre>
+          <details>
+            <summary>¿Cuál de estos trozos es JSON?</summary>
+            <p><b>{&quot;cafe&quot;: 2}.</b> JSON va con llaves y parejas de nombre y valor.</p>
+          </details>
+        </article>
+      </div>
+      <aside>
+        <h2>Ahora, contra un jefe</h2>
+        <p>En Full Stack estas cartas se juegan: aciertas la pregunta y el golpe se lo lleva Don Cajista. Está en pruebas para Android y puedes entrar gratis.</p>
+        <a class="boton oro" href="../#probar">Probar el juego</a>
+      </aside>
+      <section>
+        <h2>Otros temas</h2>
+        <ul class="temas"><li><a href="../java-desde-cero/"><b>Java desde cero</b><span>Variables, tipos, operadores y tu primer programa en Java</span></a></li><li><a href="../python-desde-cero/"><b>Python desde cero</b><span>Variables, tipos, textos e impresión en Python</span></a></li><li><a href="../bases-de-datos-desde-cero/"><b>Bases de datos desde cero</b><span>Tablas, claves, relaciones y las primeras consultas SQL</span></a></li><li><a href="../sistemas-informaticos/"><b>Sistemas informáticos</b><span>CPU, memoria, discos, binario y las piezas del ordenador</span></a></li><li><a href="../entornos-de-desarrollo/"><b>Entornos de desarrollo</b><span>Compilar, interpretar, depurar y las fases de un programa</span></a></li><li><a href="../despliegue-de-aplicaciones-web/"><b>Despliegue de aplicaciones web</b><span>HTTP, DNS, puertos, proxies y servidores web</span></a></li><li><a href="../diseno-de-interfaces-web/"><b>Diseño de interfaces web</b><span>Jerarquía visual, color, tipografía y usabilidad</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <div class="ancho ultimo">
+        <a href="../">Full Stack, un juego de SrJohan</a>
+        <a href="https://gist.github.com/SrJohan/2cdc49d625737f784223e1bfa0be8177">Privacidad</a>
+      </div>
+    </footer>
+  </body>
+</html>
