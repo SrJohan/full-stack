@@ -205,11 +205,13 @@ function verModulo(m) {
   )
   verMundo(m, 0)
 }
-DATOS.modulos.forEach((m, i) => {
-  const b = crear('button', '', m.nombre)
-  b.onclick = () => verModulo(i)
-  $('#modulos').append(b)
-})
+$('#modulos').replaceChildren(
+  ...DATOS.modulos.map((m, i) => {
+    const b = crear('button', '', m.nombre)
+    b.onclick = () => verModulo(i)
+    return b
+  }),
+)
 verModulo(1)
 
 /* ---- Cartas ---- */
