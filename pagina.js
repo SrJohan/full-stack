@@ -208,7 +208,10 @@ function verModulo(m) {
 $('#modulos').replaceChildren(
   ...DATOS.modulos.map((m, i) => {
     const b = crear('button', '', m.nombre)
-    b.onclick = () => verModulo(i)
+    b.onclick = () => {
+      verModulo(i)
+      $('#mundo').scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' })
+    }
     return b
   }),
 )
